@@ -5,6 +5,11 @@ var addressPoints = [
     15.2124277
   ],
   [
+    "International Conference on Intelligent Transportation Engineering (ICITE 2019)<br />National University of Singapore (NUS); Singapore",
+    1.357107,
+    103.8194992
+  ],
+  [
     "31st European Conference on Operations Research (EURO 2021)<br />University of West Attica; Athens, Greece",
     37.9755648,
     23.7348324
