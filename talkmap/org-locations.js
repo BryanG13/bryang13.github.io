@@ -5,11 +5,6 @@ var addressPoints = [
     15.2124277
   ],
   [
-    "International Conference on Intelligent Transportation Engineering (ICITE 2019)<br />National University of Singapore (NUS); Singapore",
-    1.357107,
-    103.8194992
-  ],
-  [
     "31st European Conference on Operations Research (EURO 2021)<br />University of West Attica; Athens, Greece",
     37.9755648,
     23.7348324
@@ -20,7 +15,7 @@ var addressPoints = [
     -100.315258
   ],
   [
-    "34th Annual Conference of the Belgian Operations Research Society (ORBEL 34)<br />Campus Cit\u00e9 scientifique, Centrale Lille; Lille, France",
+    "34th Annual Conference of the Belgian Operational Research Society (ORBEL 34)<br />Campus Cit\u00e9 scientifique, Centrale Lille; Lille, France",
     50.6365654,
     3.0635282
   ],
@@ -40,7 +35,7 @@ var addressPoints = [
     4.3997081
   ],
   [
-    "CORE UC Louvain Seminar<br />Louvain Institute of Data Analysis and Modeling in economics and statistics; Louvain-la-Neuve, Belgium",
+    "CORE UCLouvain Seminar<br />Louvain Institute of Data Analysis and Modeling in Economics and Statistics (LIDAM); Louvain-la-Neuve, Belgium",
     50.6740673,
     4.6138095
   ],
@@ -55,7 +50,7 @@ var addressPoints = [
     5.2836057
   ],
   [
-    "36th Annual Conference of the Belgian Operations Research Society (ORBEL 36)<br />Gent Technology Campus (KU Leuven); Ghent, Belgium",
+    "36th Annual Conference of the Belgian Operational Research Society (ORBEL 36)<br />Gent Technology Campus (KU Leuven); Ghent, Belgium",
     51.0538286,
     3.7250121
   ],
@@ -63,5 +58,10 @@ var addressPoints = [
     "The Norwegian Operations Research Society (NORS 2021)<br />Norwegian School of Economics (NHH); Bergen, Norway",
     60.3943055,
     5.3259192
+  ],
+  [
+    "40th Annual Conference of the Belgian Operational Research Society (ORBEL 40)<br />Faculty of Economics and Business, KU Leuven; Leuven, Belgium",
+    50.8755,
+    4.7009
   ]
 ];

@@ -1,5 +1,5 @@
 ---
-title: "36th Annual Conference of the Belgian Operations Research Society (ORBEL 36)"
+title: "36th Annual Conference of the Belgian Operational Research Society (ORBEL 36)"
 collection: talks
 type: "Conference Presentation"
 category: "conference"

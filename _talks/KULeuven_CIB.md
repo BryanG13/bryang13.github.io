@@ -6,6 +6,7 @@ category: "invited"
 permalink: /talks/kuleuven-cib
 venue: "Centre for Industrial Management / Traffic & Infrastructure (CIB), KU Leuven"
 date: 2022-01-01
+date_display: "2019, 2021 and 2022"
 location: "Leuven, Belgium"
 ---
 

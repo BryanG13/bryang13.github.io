@@ -7,30 +7,40 @@ redirect_from:
   - /about.html
 ---
 
-Hi, I'm ***Bryan David Galarza Montenegro***. I'm an Operations Research Expert 👨🏻‍💻 with a strong interest in designing state-of-the-art algorithms that improve decision-making in real-world systems. My career has been shaped by a fascination for complex optimisation challenges, especially those that impact transportation, logistics, and healthcare.
+Hi, I'm **Bryan David Galarza Montenegro**, an operations researcher who designs optimisation algorithms for transportation, logistics and healthcare, and brings them into practice.
 
-I am currently a **postdoctoral researcher** 🎓 at the [**ANT/OR**](https://www.uantwerpen.be/en/research-groups/ant-or/) research group at the **University of Antwerp**. Here, I work on healthcare transportation research and have collaborated on the [**STRAUSS**](https://www.kuleuven.be/lim/research/projects/strauss) project, which focuses on sustainable urban logistics and the development of innovative solutions to reduce the environmental impact of city freight flows.
+I am a **postdoctoral researcher** at the [ANT/OR](https://www.uantwerpen.be/en/research-groups/ant-or/) research group at the **University of Antwerp**, where I work on non-emergency medical transportation and have collaborated on sustainable urban logistics in the [STRAUSS](https://www.kuleuven.be/lim/research/projects/strauss) project. Before that, I was **Lead Operations Research Expert** at **Triptomatic**, where I led the optimisation work behind [AI-powered dispatching](https://triptomatic.com/en-be/nemt#dispatching) for healthcare transport, a VLAIO-funded project, from research to a production system.
 
-I have also served as the **Lead Operations Research Expert** 💼 at **Triptomatic**, contributing to a **VLAIO**-funded *development project* (an applied research project): [*AI-powered Dispatching*](https://triptomatic.com/en-be/nemt#dispatching). In this role, I led research, development and implementation on combinatorial optimisation methods to make on-demand healthcare transportation more intelligent, efficient, and scalable. At **Atlas Copco**, I also served as an improvement consultant for the packaging policy of AIRnet and piping components.
+## Highlights
 
-I hold a PhD 📚 in *Operations Research* from the **University of Antwerp**, where I conducted research on the design and optimisation of [*semi-flexible bus services*](https://repository.uantwerpen.be/docman/irua/5e80f4/196398.pdf). I also have a Master of Science degree in *Engineering Science: Operations Research and Industrial Engineering* from **Ghent University**.
+- **PhD in Operations Research** from the University of Antwerp, jointly with KU Leuven, on the design and optimisation of [semi-flexible bus services](https://repository.uantwerpen.be/docman/irua/5e80f4/196398.pdf), resulting in five [journal papers](/publications/) in *Transportation Research Part C*, *Networks* and *Transportmetrica A*.
+- **Parameter Space Search**, a metaheuristic framework I developed, outperformed the commercial solver Hexaly by 12% on average. ([Read more](/project/2023-parameter-space-search))
+- **From research to production**: built and deployed the optimisation service and API behind automated dispatching for non-emergency medical transport.
+- **Industry projects** for Atlas Copco, De Lijn and the Belgian police. ([See all projects](/projects/))
+- **MSc in Engineering Science** (Operations Research and Industrial Engineering) from Ghent University.
 
-Over the years, I have published several research papers on optimisation in intelligent transportation systems and collaborated closely with both academia and industry to bridge the gap between theory and application. 
+My research interests are urban logistics, non-emergency medical transportation, public transportation, and metaheuristics and exact optimisation methods. If you would like to collaborate or discuss a project, [email me]({{ "mailto:" | append: site.author.email }}) or find me on [LinkedIn](https://www.linkedin.com/in/{{ site.author.linkedin }}).
 
-My research interests lie in: 🚌 urban logistics, 🚑 non-emergency medical transportation, 🚍 public transportation, and 🔬 metaheuristics and exact optimisation methods.
+## News
+
+- **2026**: My scoping review of non-emergency medical transportation planning is [under review](/project/2026-nemt-scoping-review) at *International Transactions in Operational Research*, and was accepted as an oral presentation at CLAIO 2026.
+- **February 2026**: Presented an application of advanced optimisation methods in non-emergency medical transportation at [ORBEL 40](/talks/2026-orbel40) in Leuven.
+- **January 2026**: Invited [seminar](/talks/2023-coreUCL) at CORE, UCLouvain.
+- **November 2025**: Presented SMART-NEMT at the [Beta Symposium](/talks/2025-beta) in Soesterberg, the Netherlands.
+- **October 2025**: Started as a postdoctoral researcher at ANT/OR, University of Antwerp.
 
 ---
 
-🌍 Outside of work, I enjoy photography, travelling, and discovering hidden places. Exploring nature and small towns helps me recharge and often gives me new perspectives on the problems I tackle in my professional life. Browse through some photos I have taken:
+Outside of work, I enjoy photography, travelling, and discovering hidden places. Exploring nature and small towns helps me recharge and often gives me new perspectives on the problems I tackle in my professional life. Browse through some photos I have taken:
 
-<div style="text-align: center; margin: 30px 0;">
-  <div style="display: inline-block; max-width: 100%;">
-    <div style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin-bottom: 12px;">
-      <button type="button" id="prevPhoto" onclick="stepPhoto(-1)" aria-label="Previous photo" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'" style="justify-self: start; cursor: pointer; background: none; border: none; padding: 0; font-size: 0.9em; color: #666;">&#8592; Previous</button>
-      <span id="photoCaption" style="font-size: 0.9em; color: #666;">Loading a photo...</span>
-      <button type="button" id="nextPhoto" onclick="stepPhoto(1)" aria-label="Next photo" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'" style="justify-self: end; cursor: pointer; background: none; border: none; padding: 0; font-size: 0.9em; color: #666;">Next &#8594;</button>
+<div class="photo-gallery">
+  <div class="photo-gallery__frame">
+    <div class="photo-gallery__controls">
+      <button type="button" id="prevPhoto" class="photo-gallery__button photo-gallery__button--prev" onclick="stepPhoto(-1)" aria-label="Previous photo">&#8592; Previous</button>
+      <span id="photoCaption" class="photo-gallery__caption" aria-live="polite">Loading a photo...</span>
+      <button type="button" id="nextPhoto" class="photo-gallery__button photo-gallery__button--next" onclick="stepPhoto(1)" aria-label="Next photo">Next &#8594;</button>
     </div>
-    <img id="randomPhoto" src="{{ '/images/500x300.png' | relative_url }}" alt="Loading a random photograph..." style="display: block; max-width: 100%; height: auto; cursor: pointer; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" onclick="stepPhoto(1)">
+    <img id="randomPhoto" class="photo-gallery__image" src="{{ '/images/500x300.png' | relative_url }}" alt="Loading a random photograph..." onclick="stepPhoto(1)">
   </div>
 </div>
 

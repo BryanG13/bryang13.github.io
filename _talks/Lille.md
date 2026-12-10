@@ -1,5 +1,5 @@
 ---
-title: "34th Annual Conference of the Belgian Operations Research Society (ORBEL 34)"
+title: "34th Annual Conference of the Belgian Operational Research Society (ORBEL 34)"
 collection: talks
 type: "Conference Presentation"
 category: "conference"
