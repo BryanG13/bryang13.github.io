@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Non-Emergency Medical Transportation: from practice to the literature, and back</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="deck.css?v=11">
+  <style>
+    /* ---------- slide-specific styles ---------- */
+    /* slide 3: NEMT vs neighbours */
+    .cmp {
+      position: absolute;
+      top: 565px;
+      width: 430px;
+      height: 245px;
+      border: 2px solid #b6bfcf;
+      border-radius: 14px;
+      background: #fff;
+      text-align: center;
+      padding: 24px 18px;
+      font-size: 30px;
+      line-height: 1.3;
+    }
+
+    .cmp .ic {
+      font-family: "FA";
+      font-weight: 900;
+      font-size: 46px;
+      color: var(--blue);
+      opacity: .55;
+      margin-bottom: 10px;
+    }
+
+    .cmp b {
+      display: block;
+      font-size: 32px;
+      margin-bottom: 4px;
+    }
+
+    .cmp.hl {
+      border: 3px solid var(--navy);
+      background: var(--home);
+    }
+
+    .cmp.hl .ic {
+      opacity: 1;
+    }
+
+    .cmp .x {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--red2);
+      color: var(--red2);
+      font-family: "FA";
+      font-weight: 900;
+      font-size: 29px;
+      display: grid;
+      place-items: center;
+    }
+
+    /* slide 9 */
+    .big>li {
+      margin-bottom: 26px;
+    }
+
+    .big .sub {
+      font-size: 34px;
+    }
+
+    /* slide 11 */
+    .formula {
+      font-family: var(--font);
+      font-style: italic;
+      font-size: 46px;
+      text-align: center;
+      margin: 10px 0 18px;
+      color: #111;
+    }
+
+    body.lm .formula {
+      font-family: "LMSans";
+    }
+
+    .formula .up {
+      font-style: normal;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      font-size: 28px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: var(--dept);
+      color: var(--navy);
+    }
+
+    /* slide 14 */
+    .qcard {
+      position: absolute;
+      top: 520px;
+      width: 300px;
+      height: 250px;
+      border: 2.5px solid var(--navy);
+      border-radius: 14px;
+      background: var(--facil);
+      text-align: center;
+      padding-top: 34px;
+      font-size: 32px;
+      line-height: 1.3;
+    }
+
+    .qcard .fa {
+      display: block;
+      font-size: 44px;
+      color: var(--blue);
+      margin-bottom: 16px;
+    }
+
+    .flipin {
+      opacity: 0;
+      transform: perspective(800px) rotateY(-70deg);
+    }
+
+    .flipin.on {
+      opacity: 1;
+      transform: none;
+      transition-duration: .8s;
+    }
+
+    /* slide 15 */
+    .rv {
+      position: absolute;
+      left: 125px;
+      top: 165px;
+      display: grid;
+      grid-template-columns: 490px repeat(6, 140px);
+    }
+
+    .rv>div {
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border: 2px solid #fff;
+      font-size: 32px;
+    }
+
+    .rv .h {
+      height: auto;
+      padding-bottom: 8px;
+      font-size: 24px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.2;
+      align-self: end;
+      border: 0;
+    }
+
+    .rv .lab {
+      place-items: center end;
+      padding-right: 18px;
+      font-size: 29px;
+      white-space: nowrap;
+    }
+
+    .rv .y {
+      background: #E8F2DC;
+      color: var(--green);
+    }
+
+    .rv .p {
+      background: #FFF0DB;
+      color: #b26b00;
+      font-weight: 700;
+    }
+
+    .rv .n {
+      background: #EBEBEB;
+      color: #aaa;
+    }
+
+    .rv .o {
+      background: #DDE1E7;
+      color: var(--navy);
+    }
+
+    .rv .lab.o {
+      font-weight: 700;
+    }
+
+    .legend {
+      position: absolute;
+      display: flex;
+      gap: 28px;
+      font-size: 25px;
+      align-items: center;
+    }
+
+    .legend span.k {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 26px;
+      margin-right: 6px;
+      font-family: "FA";
+      font-weight: 900;
+      font-size: 20px;
+    }
+
+    /* slide 16 */
+    .inc li,
+    .exc li {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 2px;
+      line-height: 1.3;
+    }
+
+    .inc .fa,
+    .exc .fa {
+      width: 34px;
+      color: var(--navy);
+      flex: 0 0 34px;
+      text-align: center;
+      padding-top: 3px;
+    }
+
+    /* slide 17 */
+    .stats {
+      position: absolute;
+      left: 160px;
+      right: 160px;
+      top: 575px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+    }
+
+    .stats .v {
+      font-size: 64px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.05;
+    }
+
+    .stats .c {
+      font-size: 30px;
+      color: var(--muted);
+    }
+
+    /* slide 19 */
+    .feat td.n {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .feat th {
+      white-space: nowrap;
+    }
+
+    .feat td {
+      font-size: 30px;
+      padding-top: 5px;
+      padding-bottom: 5px;
+    }
+
+    .feat td.m {
+      width: 130px;
+    }
+
+    .feat .mini {
+      height: 14px;
+      border-radius: 7px;
+      background: var(--blue);
+      transform-origin: left center;
+    }
+
+    .feat td.ck {
+      text-align: center;
+      font-family: "FA";
+      font-weight: 900;
+      color: var(--navy);
+      font-size: 29px;
+    }
+
+    .feat tr.subrow td {
+      font-size: 29px;
+      font-style: italic;
+      color: #555;
+      padding-top: 2px;
+    }
+
+    /* slide 25 */
+    .gbox {
+      position: absolute;
+      left: 80px;
+      width: 370px;
+      height: 140px;
+      border: 2px solid #9aa6bb;
+      border-radius: 12px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 31px;
+      font-weight: 700;
+      transition: border-color .4s, box-shadow .4s, opacity .6s, transform .6s;
+    }
+
+    .gbox.lit {
+      border-color: var(--green);
+      box-shadow: 0 8px 24px rgba(102, 168, 19, .25);
+    }
+
+    .nbox {
+      position: absolute;
+      left: 560px;
+      width: 980px;
+      height: 140px;
+      border: 2.5px solid var(--navy);
+      border-radius: 12px;
+      background: #F2F7FF;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      padding: 0 22px;
+      font-size: 29px;
+      line-height: 1.3;
+    }
+
+    .nbox .fa {
+      color: var(--navy);
+      font-size: 33px;
+    }
+
+    .colhdr {
+      position: absolute;
+      top: 180px;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--navy);
+      text-align: center;
+    }
+
+    /* chat */
+    .chat .msg {
+      position: relative;
+      min-height: 220px;
+    }
+
+    .chat .typing {
+      position: absolute;
+      left: 0;
+      top: 10px;
+    }
+
+    .chat .typing.on {
+      animation: gone .3s 1.4s forwards;
+    }
+
+    @keyframes gone {
+      to {
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="stage">
+
+    <!-- ================================================================ 1. TITLE -->
+    <section class="slide dark" data-steps="0">
+      <svg class="bgnet" viewBox="0 0 1600 900" preserveAspectRatio="none">
+        <g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="2.5">
+          <path id="bg1" d="M-50,720 C300,640 500,800 820,700 S1300,560 1650,650" />
+          <path id="bg2" d="M-50,170 C250,250 520,110 760,200 S1250,300 1650,190" />
+          <path id="bg3" d="M180,950 C240,700 420,560 600,520 S900,420 1100,-50" />
+          <path id="bg4" d="M1720,840 C1400,770 1300,610 1180,520 S900,380 700,-50" />
+        </g>
+        <g fill="rgba(140,200,60,.55)">
+          <circle r="5">
+            <animateMotion dur="19s" repeatCount="indefinite">
+              <mpath href="#bg1" />
+            </animateMotion>
+          </circle>
+          <circle r="4">
+            <animateMotion dur="23s" begin="-9s" repeatCount="indefinite">
+              <mpath href="#bg2" />
+            </animateMotion>
+          </circle>
+          <circle r="4">
+            <animateMotion dur="17s" begin="-4s" repeatCount="indefinite">
+              <mpath href="#bg3" />
+            </animateMotion>
+          </circle>
+          <circle r="5">
+            <animateMotion dur="21s" begin="-13s" repeatCount="indefinite">
+              <mpath href="#bg4" />
+            </animateMotion>
+          </circle>
+          <circle r="3">
+            <animateMotion dur="26s" begin="-6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1"
+              calcMode="linear">
+              <mpath href="#bg1" />
+            </animateMotion>
+          </circle>
+        </g>
+      </svg>
+      <div class="tcol">
+        <img class="ulogo fade" data-s="0" src="assets/enm-white.svg" alt="University of Antwerp, ENM">
+        <div class="tt rise" data-s="0" style="--d:.25s">Non-Emergency Medical Transportation</div>
+        <div class="st rise" data-s="0" style="--d:.4s">From practice to the literature, and back</div>
+        <div class="au rise" data-s="0" style="--d:.6s">Bryan David Galarza Montenegro</div>
+        <div class="in rise" data-s="0" style="--d:.7s"><img src="assets/antor_logo_white.png" alt="">ANT/OR | Antwerp
+          Operations Research Group</div>
+        <img class="ev fade" data-s="0" style="--d:.9s" src="assets/dtu_management_logo_white.png" alt="DTU Management">
+        <div class="dt fade" data-s="0" style="--d:.95s; margin-top:14px">42142 Recent Research Results in Management Science</div>
+        <div class="dt fade" data-s="0" style="--d:1s; margin-top:10px">December 17, 2026</div>
+      </div>
+    </section>
+
+    <!-- ================================================================ 2. WHY -->
+    <section class="slide" data-steps="1">
+      <div class="hdr">
+        <h1>Why is healthcare transportation important?</h1><img class="logo" src="assets/enm-rgb.svg" alt="">
+      </div>
+      <div class="body" style="left:64px; width:930px; top:230px;">
+        <ul class="tri">
+          <li class="rise" data-s="0" style="--d:.1s">Transport is an often <b>underestimated barrier</b> to healthcare
+            access.</li>
+          <li class="rise" data-s="0" style="--d:.25s">Healthcare shifting towards <b>decentralised
+              care</b>:<br><b>shorter hospital stays</b> and <b>outpatient care</b></li>
+          <li class="rise" data-s="0" style="--d:.4s"><b>Ageing populations</b> increase the need for <b>transportation
+              services</b></li>
+          <li class="arrow rise" data-s="1" style="margin-top:34px">Healthcare transportation increasingly important
+          </li>
+        </ul>
+      </div>
+      <svg style="position:absolute; left:1010px; top:205px; width:520px; height:556px" viewBox="0 0 560 600">
+        <defs>
+          <marker id="gh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4"
+            orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#66A813" />
+          </marker>
+          <path id="r1" d="M190,300 C320,300 340,60 462,60" />
+          <path id="r2" d="M190,300 C320,300 340,300 462,300" />
+          <path id="r3" d="M190,300 C320,300 340,540 462,540" />
+        </defs>
+        <g fill="none" stroke="#d9dce1" stroke-width="28" stroke-linecap="round">
+          <path class="draw" data-s="0" style="--d:.4s" pathLength="1" d="M190,300 C320,300 340,60 462,60" />
+          <path class="draw" data-s="0" style="--d:.5s" pathLength="1" d="M190,300 C320,300 340,300 462,300" />
+          <path class="draw" data-s="0" style="--d:.6s" pathLength="1" d="M190,300 C320,300 340,540 462,540" />
+        </g>
+        <g class="fade" data-s="0" style="--d:1.3s" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="10 10">
+          <use href="#r1" />
+          <use href="#r2" />
+          <use href="#r3" />
+        </g>
+        <text class="fa pop" data-s="0" style="--d:.1s" x="85" y="345" font-size="128" fill="var(--blue)"
+          text-anchor="middle">&#xf0f8;</text>
+        <g class="fa" font-size="64" fill="var(--green)" text-anchor="middle">
+          <text class="pop" data-s="0" style="--d:1.0s" x="512" y="83">&#xf015;</text>
+          <text class="pop" data-s="0" style="--d:1.1s" x="512" y="323">&#xf015;</text>
+          <text class="pop" data-s="0" style="--d:1.2s" x="512" y="563">&#xf015;</text>
+        </g>
+        <!-- vehicles travelling between hospital and homes -->
+        <g class="fade" data-s="0" style="--d:1.5s">
+          <g>
+            <animateMotion dur="7s" repeatCount="indefinite" keyPoints="0.12;0.88;0.12" keyTimes="0;.5;1"
+              calcMode="linear">
+              <mpath href="#r2" />
+            </animateMotion>
+            <circle r="23" fill="#fff" stroke="var(--navy)" stroke-width="2.5" /><text class="fa" y="9" font-size="29"
+              fill="var(--blue)" text-anchor="middle">&#xf193;</text>
+          </g>
+          <g>
+            <animateMotion dur="9s" begin="-3s" repeatCount="indefinite" keyPoints="0.12;0.88;0.12" keyTimes="0;.5;1"
+              calcMode="linear">
+              <mpath href="#r1" />
+            </animateMotion>
+            <circle r="23" fill="#fff" stroke="var(--navy)" stroke-width="2.5" /><text class="fa" y="9" font-size="29"
+              fill="var(--blue)" text-anchor="middle">&#xf554;</text>
+          </g>
+          <g>
+            <animateMotion dur="8s" begin="-5s" repeatCount="indefinite" keyPoints="0.12;0.88;0.12" keyTimes="0;.5;1"
+              calcMode="linear">
+              <mpath href="#r3" />
+            </animateMotion>
+            <circle r="23" fill="#fff" stroke="var(--navy)" stroke-width="2.5" /><text class="fa" y="8" font-size="27"
+              fill="var(--blue)" text-anchor="middle">&#xf493;</text>
+          </g>
+          <g>
+            <animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite" keyPoints="0.12;0.88;0.12" keyTimes="0;.5;1"
+              calcMode="linear">
+              <mpath href="#r2" />
+            </animateMotion>
+            <circle r="23" fill="#fff" stroke="var(--navy)" stroke-width="2.5" /><text class="fa" y="8" font-size="27"
+              fill="var(--blue)" text-anchor="middle">&#xf487;</text>
+          </g>
+        </g>
+        <!-- shorter stays: the bed leaves the hospital -->
+        <g class="fade" data-s="0" style="--d:1.7s">
+          <text class="fa" x="40" y="556" font-size="44" fill="#93aad0" text-anchor="middle">&#xf236;</text>
+          <text class="fa" x="112" y="558" font-size="44" fill="#a3a3a3" text-anchor="middle">&#xf29d;</text>
+          <line x1="152" y1="541" x2="268" y2="541" stroke="var(--green)" stroke-width="4" marker-start="url(#gh)"
+            marker-end="url(#gh)" />
+        </g>
+      </svg>
+      <div class="ftr"><span>B. Galarza Montenegro | 17/12/26 |</span><img class="dtu"
+          src="assets/dtu_management_logo.png" alt=""><span class="sp"></span><span class="pg"></span></div>
+    </section>
+
+    <!-- ================================================================ 3. WHAT IS NEMT -->
+    <section class="slide" data-steps="2">
+      <div class="hdr">
+        <h1>Non-Emergency Medical Transportation</h1>
+        <h2>What is NEMT?</h2><img class="logo" src="assets/enm-rgb.svg" alt="">
+      </div>
+      <div class="body small" style="left:64px; right:64px; top:200px;">
+        <ul class="tri">
+          <li class="rise" data-s="0"><b>Scheduled</b> transport of <b>patients</b> and <b>healthcare materials</b>
+            (samples, devices) to routine appointments, and between/within facilities.</li>
+          <li class="rise" data-s="1">Mostly <b>known in advance</b> → planned proactively.</li>
+          <li class="rise" data-s="2">Typical trips: dialysis, chemotherapy, rehabilitation, check-ups, transfers for
+            diagnostics, sample delivery.</li>
+        </ul>
+      </div>
+      <div class="cmp grow" data-s="1" style="left:115px; --d:.15s">
+        <div class="ic">&#xf0f9;</div><b>Emergency (EMS)</b>urgent, dispatched on call
+        <div class="x stamp" data-s="1" style="--d:.6s">&#xf00d;</div>
+      </div>
+      <div class="cmp hl grow" data-s="2" style="left:585px; --d:.15s">
+        <div class="ic">&#xf193;</div><b>NEMT</b>scheduled, planned ahead;<br>the <i>patient</i> or <i>material</i>
+        travels
+      </div>
+      <div class="cmp grow" data-s="0" style="left:1055px; --d:.15s">
+        <div class="ic">&#xf82f;</div><b>Home healthcare</b>the <i>caregiver</i> travels<br>to the patient
+        <div class="x stamp" data-s="0" style="--d:.6s">&#xf00d;</div>
+      </div>
+      <div class="ftr"><span>B. Galarza Montenegro | 17/12/26 |</span><img class="dtu"
+          src="assets/dtu_management_logo.png" alt=""><span class="sp"></span><span class="pg"></span></div>
+    </section>
+
+    <!-- ================================================================ 4. WHERE -->
+    <section class="slide" data-steps="3">
+      <div class="hdr">
+        <h1>Non-Emergency Medical Transportation</h1>
+        <h2>Where does NEMT happen?</h2><img class="logo" src="assets/enm-rgb.svg" alt="">
+      </div>
+      <svg viewBox="0 0 1600 900" width="1600" height="900" style="position:absolute;inset:0">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#1B3660" />
+          </marker>
+        </defs>
+        <!-- step 0: home, hospital A, pre-/post-hospital -->
+        <g class="grow" data-s="0" style="--d:.05s">
+          <rect x="90" y="255" width="300" height="230" rx="14" fill="var(--home)" stroke="var(--navy)"
+            stroke-width="2.5" />
+          <text class="fa" x="240" y="340" font-size="44" fill="var(--green)" text-anchor="middle">&#xf015;</text>
+          <text x="240" y="395" font-size="31" font-weight="700" text-anchor="middle">Home / community</text>
+          <text x="240" y="434" font-size="25" fill="#4a5568" text-anchor="middle">patients, caregivers</text>
+        </g>
+        <g class="grow" data-s="0" style="--d:.3s">
+          <rect x="570" y="195" width="470" height="350" rx="14" fill="var(--facil)" stroke="var(--navy)"
+            stroke-width="2.5" />
+          <text class="fa" x="600" y="258" font-size="45" fill="var(--blue)">&#xf0f8;</text>
+          <text x="600" y="310" font-size="31" font-weight="700">Hospital A</text>
+          <text x="600" y="350" font-size="25" fill="#4a5568">e.g. a general</text>
+          <text x="600" y="378" font-size="25" fill="#4a5568">hospital</text>
+        </g>
+        <line class="draw" data-s="0" style="--d:.7s" pathLength="1" x1="398" y1="370" x2="562" y2="370"
+          stroke="var(--navy)" stroke-width="3.5" />
+        <line class="fade" data-s="0" style="--d:1.45s" x1="398" y1="370" x2="562" y2="370" stroke="none"
+          stroke-width="3.5" marker-start="url(#ah)" marker-end="url(#ah)" />
+        <g class="fade" data-s="0" style="--d:1.6s" fill="var(--green)">
+          <circle r="6">
+            <animateMotion dur="2.6s" repeatCount="indefinite" path="M400,370 L560,370" />
+          </circle>
+          <circle r="6" fill-opacity=".55">
+            <animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M560,370 L400,370" />
+          </circle>
+        </g>
+        <g class="pop" data-s="0" style="--d:1.25s">
+          <circle cx="480" cy="370" r="27" fill="#fff" stroke="var(--navy)" stroke-width="2.5" />
+          <text class="fa" x="480" y="380" font-size="32" fill="var(--blue)" text-anchor="middle">&#xf193;</text>
+        </g>
+        <g class="fade" data-s="0" style="--d:1.25s" font-size="24" fill="var(--navy)" text-anchor="middle"><text
+            x="480" y="298">Pre-/post-</text><text x="480" y="324">hospital</text></g>
+        <!-- step 1: intra-hospital -->
+        <g class="grow" data-s="1">
+          <rect x="885" y="215" width="130" height="52" rx="8" fill="var(--dept)" stroke="#8d9ab0" stroke-width="1.5" />
+          <text x="950" y="248" font-size="25" text-anchor="middle">Ward 1</text>
+        </g>
+        <g class="grow" data-s="1" style="--d:.15s">
+          <rect x="885" y="473" width="130" height="52" rx="8" fill="var(--dept)" stroke="#8d9ab0" stroke-width="1.5" />
+          <text x="950" y="506" font-size="25" text-anchor="middle">Ward 2</text>
+        </g>
+        <line class="draw" data-s="1" style="--d:.4s" pathLength="1" x1="950" y1="275" x2="950" y2="465"
+          stroke="var(--navy)" stroke-width="3" />
+        <line class="fade" data-s="1" style="--d:1.15s" x1="950" y1="275" x2="950" y2="465" stroke="none"
+          stroke-width="3" marker-start="url(#ah)" marker-end="url(#ah)" />
+        <g class="fade" data-s="1" style="--d:1.1s" fill="var(--green)">
+          <circle r="5">
+            <animateMotion dur="2.2s" repeatCount="indefinite" path="M950,277 L950,463" />
+          </circle>
+        </g>
+        <g class="pop" data-s="1" style="--d:.9s">
+          <circle cx="950" cy="370" r="22" fill="#fff" stroke="var(--navy)" stroke-width="2.5" />
+          <text class="fa" x="950" y="378" font-size="24" fill="var(--blue)" text-anchor="middle">&#xf493;</text>
+        </g>
+        <g class="fade" data-s="1" style="--d:.9s" font-size="24" fill="var(--navy)" text-anchor="end"><text x="912"
+            y="356">Intra-</text><text x="912" y="382">hospital</text></g>
+        <!-- step 2: facility B, inter-hospital -->
+        <g class="grow" data-s="2">
+          <rect x="1210" y="255" width="300" height="230" rx="14" fill="var(--facil)" stroke="var(--navy)"
+            stroke-width="2.5" />
+          <text class="fa" x="1360" y="340" font-size="42" fill="var(--blue)" text-anchor="middle">&#xf7f2;</text>
+          <text x="1360" y="395" font-size="31" font-weight="700" text-anchor="middle">Facility B</text>
+          <text x="1360" y="432" font-size="25" fill="#4a5568" text-anchor="middle">clinic, dialysis</text>
+          <text x="1360" y="459" font-size="25" fill="#4a5568" text-anchor="middle">centre, lab</text>
+        </g>
+        <line class="draw" data-s="2" style="--d:.35s" pathLength="1" x1="1048" y1="370" x2="1202" y2="370"
+          stroke="var(--navy)" stroke-width="3.5" />
+        <line class="fade" data-s="2" style="--d:1.1s" x1="1048" y1="370" x2="1202" y2="370" stroke="none"
+          stroke-width="3.5" marker-start="url(#ah)" marker-end="url(#ah)" />
+        <g class="fade" data-s="2" style="--d:1.2s" fill="var(--green)">
+          <circle r="6">
+            <animateMotion dur="2.4s" repeatCount="indefinite" path="M1050,370 L1200,370" />
+          </circle>
+          <circle r="6" fill-opacity=".55">
+            <animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M1200,370 L1050,370" />
+          </circle>
+        </g>
+        <g class="pop" data-s="2" style="--d:.9s">
+          <circle cx="1125" cy="370" r="27" fill="#fff" stroke="var(--navy)" stroke-width="2.5" />
+          <text class="fa" x="1125" y="379" font-size="30" fill="var(--blue)" text-anchor="middle">&#xf487;</text>
+        </g>
+        <g class="fade" data-s="2" style="--d:.9s" font-size="24" fill="var(--navy)" text-anchor="middle"><text x="1125"
+            y="298">Inter-</text><text x="1125" y="324">hospital</text></g>
+        <!-- step 3: transport operator -->
+        <g class="rise" data-s="3">
+          <rect data-zoom x="90" y="625" width="1420" height="84" rx="14" fill="var(--ops)" stroke="var(--navy)"
+            stroke-width="2.5" />
+          <text x="800" y="677" font-size="32" text-anchor="middle">
+            <tspan class="fa" fill="var(--blue)" data-zoom-focus data-fx=".337" data-fy=".477">&#xf085;</tspan>
+            <tspan font-weight="700" dx="10">Transport operator</tspan>
+            <tspan font-size="27" fill="#4a5568" dx="22">routing · scheduling · fleet &amp; staff assignment</tspan>
+          </text>
+        </g>
+        <g class="fade" data-s="3" style="--d:.5s" stroke="#8d9ab0" stroke-width="2.5" fill="none">
+          <line class="ants" x1="240" y1="622" x2="240" y2="490" />
+          <line class="ants" x1="805" y1="622" x2="805" y2="550" />
+          <line class="ants" x1="1360" y1="622" x2="1360" y2="490" />
+        </g>
+        <text class="fade" data-s="3" style="--d:.7s" x="800" y="748" font-size="24" font-style="italic" fill="#5a6b85"
+          text-anchor="middle">Transported flows: <tspan font-weight="700">patients</tspan> (as passengers) and <tspan
+            font-weight="700">healthcare equipment / samples</tspan></text>
+      </svg>
+      <div class="body center fade" data-s="3" style="--d:1s; left:0; right:0; top:775px; font-size:31px;">Stakeholders:
+        patients · healthcare facilities · payers · the <b>transport operator</b> (decision-maker)</div>
+      <div class="ftr"><span>B. Galarza Montenegro | 17/12/26 |</span><img class="dtu"
+          src="assets/dtu_management_logo.png" alt=""><span class="sp"></span><span class="pg"></span></div>
+    </section>
+
+    <!-- ================================================================ 5. WHAT NEEDS TO BE PLANNED -->
+    <section class="slide" data-steps="2">
+      <div class="hdr">
+        <h1>What needs to be planned?</h1>
+        <h2>The transport operator's daily problem</h2><img class="logo" src="assets/enm-rgb.svg" alt="">
+      </div>
+      <svg viewBox="0 0 1600 900" width="1600" height="900" style="position:absolute;inset:0">
+        <defs>
+          <marker id="ah5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" fill="#1B3660" />
+          </marker>
+        </defs>
+        <g class="grow" data-s="0">
+          <rect x="110" y="250" width="480" height="430" rx="14" fill="var(--facil)" stroke="var(--navy)"
+            stroke-width="2.5" />
+          <text x="145" y="305" font-size="38" font-weight="700">Input</text>
+        </g>
+        <g font-size="32">
+          <g class="left" data-s="0" style="--d:.3s"><text class="fa" x="148" y="375" fill="var(--blue)"
+              font-size="30">&#xf46d;</text><text x="195" y="375">trip <tspan font-weight="700">requests</tspan></text>
+          </g>
+          <g class="left" data-s="0" style="--d:.42s"><text class="fa" x="145" y="437" fill="var(--blue)"
+              font-size="30">&#xf5b6;</text><text x="195" y="437">
+              <tspan font-weight="700">vehicles</tspan> and depots
+            </text></g>
+          <g class="left" data-s="0" style="--d:.54s"><text class="fa" x="145" y="499" fill="var(--blue)"
+              font-size="30">&#xf4fd;</text><text x="195" y="499" font-weight="700">staff shifts</text></g>
+          <g class="left" data-s="0" style="--d:.66s"><text class="fa" x="146" y="561" fill="var(--blue)"
+              font-size="30">&#xf59f;</text><text x="195" y="561">road network, locations</text></g>
+          <g class="left" data-s="0" style="--d:.78s"><text class="fa" x="147" y="623" fill="var(--blue)"
+              font-size="30">&#xf784;</text><text x="195" y="623">planning horizon</text></g>
+        </g>
+        <line class="draw" data-s="1" pathLength="1" x1="600" y1="465" x2="672" y2="465" stroke="var(--navy)"
+          stroke-width="4" />
+        <line class="fade" data-s="1" style="--d:.6s" x1="600" y1="465" x2="672" y2="465" stroke="none" stroke-width="4"
+          marker-end="url(#ah5)" />
+        <g class="pop" data-s="1" style="--d:.3s">
+          <circle cx="800" cy="465" r="122" fill="var(--ops)" stroke="var(--navy)" stroke-width="2.5" />
+          <text class="fa" x="800" y="472" font-size="62" fill="var(--blue)" text-anchor="middle">&#xf085;</text>
+          <text x="800" y="530" font-size="36" font-weight="700" text-anchor="middle">Planning</text>
+        </g>
+        <line class="draw" data-s="2" pathLength="1" x1="928" y1="465" x2="1000" y2="465" stroke="var(--navy)"
+          stroke-width="4" />
+        <line class="fade" data-s="2" style="--d:.6s" x1="928" y1="465" x2="1000" y2="465" stroke="none"
+          stroke-width="4" marker-end="url(#ah5)" />
+        <g class="grow" data-s="2" style="--d:.3s">
+          <rect x="1010" y="250" width="480" height="430" rx="14" fill="var(--home)" stroke="var(--navy)"
+            stroke-width="2.5" />
+          <text x="1045" y="305" font-size="38" font-weight="700">Output</text>
+        </g>
+        <g font-size="32">
+          <g class="right" data-s="2" style="--d:.6s"><text class="fa" x="1045" y="378" fill="var(--blue)"
+              font-size="30">&#xf0c1;</text><text x="1095" y="378">
+              <tspan font-weight="700">assignment</tspan> of trips to
+            </text><text x="1095" y="412">vehicles and staff shifts</text></g>
+          <g class="right" data-s="2" style="--d:.75s"><text class="fa" x="1045" y="480" fill="var(--blue)"
+              font-size="30">&#xf017;</text><text x="1095" y="480">detailed <tspan font-weight="700">schedule</tspan>
+              </text></g>
+          <g class="right" data-s="2" style="--d:.9s"><text class="fa" x="1043" y="548" fill="var(--blue)"
+              font-size="30">&#xf4d7;</text><text x="1095" y="548">vehicle <tspan font-weight="700">routes</tspan>
+              </text></g>
+        </g>
+      </svg>
+      <div class="ftr"><span>B. Galarza Montenegro | 17/12/26 |</span><img class="dtu"
+          src="assets/dtu_management_logo.png" alt=""><span class="sp"></span><span class="pg"></span></div>
+    </section>
+
+    <!-- ================================================================ 6. CURRENT PRACTICE -->
+    <section class="slide" data-steps="0" style="background:#fff">
+      <div class="photo fade" data-s="0"><img src="assets/dispatcher.jpg"
+          alt="Dispatchers planning trips by hand at a control centre"></div>
+    </section>
+
+    <!-- ================================================================ 7. THE CASE -->
+    <section class="slide" data-steps="1">
+      <div class="hdr">
+        <h1>The industry case</h1>
+        <h2>Applied NEMT optimisation</h2><img class="logo" src="assets/enm-rgb.svg" alt="">
+      </div>
+      <div class="body" style="left:64px; right:64px; top:200px;">
+        <ul class="tri">
+          <li class="rise" data-s="0">Collaboration with an industry partner in a <img src="assets/vlaio.jpg"
+              alt="VLAIO" style="height:1.19em; vertical-align:-0.231em; margin:0 .05em"> development project.</li>
+          <li class="rise" data-s="0" style="--d:.15s">A healthcare transportation software company.
+            <ul class="sub">
+              <li>Web platform for NEMT pricing, duty scheduling and vehicle dispatching.</li>
+              <li>Used by transport companies and hospitals.</li>
+            </ul>
+            <div class="center pop" data-s="0" style="--d:.5s; margin:14px 0 4px"><img src="assets/platform.png" alt=""
+                style="height:162px"></div>
+          </li>
+          <li class="rise" data-s="1"><b>Goal:</b> optimise daily planning and real-time re-optimisation.
+            <ul class="sub">
+              <li>Model the problem, develop a solution method,</li>
+              <li><b>Integrate it in the platform</b>: a large C++ engine deployed with <img src="assets/docker.svg"
+                  alt="Docker" style="height:1.12em; vertical-align:-0.192em">.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="ftr"><span>B. Galarza Montenegro | 17/12/26 |</span><img class="dtu"
+          src="assets/dtu_management_logo.png" alt=""><span class="sp"></span><span class="pg"></span></div>
+    </section>
+
+    <!-- ================================================================ 8. INPUT / OUTPUT -->
+    <section class="slide" data-steps="1">
+      <div class="hdr">
+        <h1>From input to output</h1>
+        <h2>What the optimiser sees and returns</h2><img class="logo" src="assets/enm-rgb.svg" alt="">
+      </div>
+      <img class="left" data-s="0" src="assets/input.jpg" alt="Trip request form"
+        style="position:absolute; left:64px; top:168px; height:628px; border:2px solid var(--navy); border-radius:6px">
+      <div class="body fade" data-s="0" style="--d:.3s; left:910px; top:185px; width:600px; font-size:37px">
+        <b>Input:</b> trip requests created by hospitals and operators<br><span style="color:var(--muted)">(patients,
+          samples, incubators, …)</span></div>
+      <div class="right" data-s="1"
+        style="position:absolute; left:50px; right:50px; top:160px; background:#fff; padding:6px; border-radius:8px; box-shadow:0 18px 50px rgba(0,0,0,.25)">
+        <img src="assets/output.jpg" alt="Planned schedule"
+          style="width:100%; display:block; border:2px solid var(--navy); border-radius:6px">
+        <div style="text-align:right; font-size:28px; margin-top:8px"><b>Output:</b> one row per vehicle shift, trips
+          scheduled over the day.&nbsp;&nbsp;<span style="font-size:23px; color:var(--muted)"><i>Zit</i> = seated,
+            <i>Rol</i> = wheelchair, <i>Lig</i> = stretcher.</span></div>
+      </div>
+      <div class="ftr"><span>B. Galarza Montenegro | 17/12/26 |</span><img class="dtu"
+          src="assets/dtu_management_logo.png" alt=""><span class="sp"></span><span class="pg"></span></div>
+    </section>
+
+    <!-- ================================================================ 9. DECISIONS AND CONSTRAINTS -->
+    <section class="slide" data-steps="1">
+      <div class="hdr">
+        <h1>How do we model this?</h1>
+        <h2>Decisions and constraints</h2><img class="logo" src="assets/enm-rgb.svg" alt="">
+      </div>
+      <div class="body" style="left:64px; right:64px; top:195px;">
+        <ul class="ic big">
+          <li class="rise" data-s="0"><span class="badge">&#xf0ae;</span>
+            <div>What to <b>decide</b>?
+              <ul class="sub">
+                <li class="rise" data-s="0" style="--d:.2s">Assign staff shifts (and vehicles) to patient requests.</li>
+                <li class="rise" data-s="0" style="--d:.32s">Exact scheduling of each trip.</li>
+                <li class="rise" data-s="0" style="--d:.44s">Which trips to <b>share a ride</b> (+ routing).</li>
+              </ul>
+            </div>
+          </li>
+          <li class="rise" data-s="1"><span class="badge">&#xf023;</span>
+            <div><b>Key constraints</b>:
+              <ul class="sub">
+                <li class="rise" data-s="1" style="--d:.2s">Different load types: seated, wheelchair, stretcher, …</li>
+                <li class="rise" data-s="1" style="--d:.32s">Heterogeneous fleet: MPVs, wheelchair taxis, regular taxis,
+                  motorcycles, …</li>
+                <li class="rise" data-s="1" style="--d:.44s">Pick-up/drop-off time windows (<b>mix of types, soft and
+                    hard</b>).</li>
+                <li class="rise" data-s="1" style="--d:.56s">Staff shift durations, start/end locations (depots,
+                  hospitals).</li>
+                <li class="rise" data-s="1" style="--d:.68s">Patient- and staff-specific constraints; sample runs
+                  between patient trips.</li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="ftr"><span>B. Galarza Montenegro | 17/12/26 |</span><img class="dtu"
+          src="assets/dtu_management_logo.png" alt=""><span class="sp"></span><span class="pg"></span></div>
+    </section>
+
+    <!-- ================================================================ 10. CONSTRAINTS YOU WOULD NOT THINK OF -->
+    <section class="slide" data-steps="4">
+      <div class="hdr">
+        <h1>How do we model this?</h1>
+        <h2>… and constraints you would not think of</h2><img class="logo" src="assets/enm-rgb.svg" alt="">
+      </div>
+      <div class="body" style="left:64px; width:850px; top:200px;">
+        <ul class="ic">
+          <li class="rise" data-s="0"><span class="badge">&#xf2dc;</span><span><b>“Frozen” trips</b>: already (partly)
+              scheduled (e.g., refuelling) → fixed vehicle, limited time shift.</span></li>
+          <li class="rise" data-s="1"><span class="badge">&#xf0c1;</span><span><b>Preferred combinations</b>: same
+              vehicle for return trips, same combination sets.</span></li>
+          <li class="rise" data-s="2"><span class="badge">&#xf140;</span><span><b>Overshooting</b>: match vehicles to
+              load type as much as possible (with exceptions).</span></li>
+          <li class="rise" data-s="3"><span class="badge">&#xf05e;</span><span><b>Blacklisting</b> of staff shifts for
+              certain hospitals (language barriers, other issues, …).</span></li>
+        </ul>
+      </div>
+      <div class="chat grow" data-s="4" style="--d:.2s; left:955px; width:585px; top:215px;">
+        <div style="margin-bottom:10px"><span class="fa" style="color:var(--blue)">&#xf4ad;</span>&nbsp; <i>Message from
+            the CTO:</i></div>
+        <div class="msg">
+          <div class="typing fade" data-s="4" style="--d:.5s"><i></i><i></i><i></i></div>
+          <div class="fade" data-s="4" style="--d:1.6s">“Yesterday another nice case for your engine: a free vehicle is
+            close to a hospital where a patient is waiting, but <b>dispatch sends another vehicle</b>. I ask: ‘Why not
+            the free one?’ The answer: ‘That driver has a <b style="color:var(--red2)">restraining order</b> with his
+            [ex?] wife, who works at that hospital.’ ”</div>
+        </div>
+      </div>
+      <div class="fade" data-s="4"
+        style="--d:1.8s; position:absolute; left:1300px; top:700px; font-size:23px; font-style:italic; color:#888">
+        translated from Dutch</div>
+      <div class="ftr"><span>B. Galarza Montenegro | 17/12/26 |</span><img class="dtu"
+          src="assets/dtu_management_logo.png" alt=""><span class="sp"></span><span class="pg"></span></div>
+    </section>
+
+    <!-- ================================================================ 11. OBJECTIVE AND REAL-TIME -->
+    <section class="slide" data-steps="2">
+      <div class="hdr">
+        <h1>How do we model this?</h1>
+        <h2>Objective and real-time operation</h2><img class="logo" src="assets/enm-rgb.svg" alt="">
+      </div>
+      <div class="body" style="left:64px; width:720px; top:200px;">
+        <ul class="ic">
+          <li class="rise" data-s="0"><span class="badge">&#xf24e;</span><span><b>Objective</b>: minimise operational
+              cost while maintaining service quality.</span></li>
+        </ul>
+        <div class="rise" data-s="0" style="--d:.2s; margin-left:72px">⇒ <b>Weighted sum</b> of normalised,
+          <b>non-linear</b> penalty components:</div>
+        <div class="formula grow" data-s="0" style="--d:.4s"><span class="up">TotalCost</span> = <span
+            class="up">∑</span><sub>n</sub> CW<sub>n</sub> × C<sub>n</sub></div>
+        <div class="fade" data-s="0" style="--d:.6s; margin-left:72px; font-size:33px">e.g.
+          <div class="chips">
+            <span class="chip pop" data-s="0" style="--d:.8s">unassigned trips</span><span class="chip pop" data-s="0"
+              style="--d:.9s">empty driving</span>
+            <span class="chip pop" data-s="0" style="--d:1.0s">overtime</span><span class="chip pop" data-s="0"
+              style="--d:1.1s">early/late arrivals</span>
+            <span class="chip pop" data-s="0" style="--d:1.2s">overshooting</span><span class="chip pop" data-s="0"
+              style="--d:1.3s">shift cost</span>
+          </div>
+        </div>
+      </div>
+      <div class="body" style="left:840px; right:64px; top:200px;">
+        <ul class="ic">
+          <li class="rise" data-s="1"><span class="badge">&#xf783;</span><span><b>Static</b>: full-day plan before
+              operations start.</span></li>
+          <li class="rise" data-s="2"><span class="badge">&#xf021;</span><span><b>Real-time</b>: <u>re-optimise</u> when
+              trips are added or cancelled, delays or breakdowns occur.
+              <ul class="sub">
+                <li class="rise" data-s="2" style="--d:.2s"><b>“Context trips”</b> keep continuity with the running
+                  plan.</li>
+                <li class="rise" data-s="2" style="--d:.32s"><b>Live vehicle locations</b>.</li>
+                <li class="rise" data-s="2" style="--d:.44s">Unforeseen edge cases remain with <b>human dispatchers</b>.
+                </li>
+              </ul>
+            </span></li>
+        </ul>
+      </div>
+      <div class="ftr"><span>B. Galarza Montenegro | 17/12/26 |</span><img class="dtu"
+          src="assets/dtu_management_logo.png" alt=""><span class="sp"></span><span class="pg"></span></div>
+    </section>
+
+    <!-- ================================================================ 12. OPTIMISATION METHOD -->
+    <section class="slide" data-steps="1">
+      <div class="hdr">
+        <h1>Optimisation method</h1>
+        <h2>LNS-based metaheuristic</h2><img class="logo" src="assets/enm-rgb.svg" alt="">
+      </div>
+      <div class="body small" style="left:64px; width:760px; top:250px;">
+        <ul class="tri">
+          <li class="rise" data-s="0">NEMT extends the <b>VRPTW</b> ⇒ exact methods <b>impractical</b> for realistic
+            instances and <b>real-time</b> re-optimisation.</li>
+        </ul>
+        <ul class="ic" style="margin-top:26px">
+          <li class="rise" data-s="1"><span class="badge">&#xf0ad;</span><span><b>Large Neighbourhood Search (LNS)</b>:
+              <ul class="sub">
+                <li><b>Destroy</b> and <b>Repair</b> are GRASP-like.</li>
+                <li>Acceptance: simulated annealing with adaptive cooling.</li>
+              </ul>
+            </span></li>
+        </ul>
+      </div>
+      <svg style="position:absolute; left:840px; top:215px; width:700px; height:540px" viewBox="0 0 760 580">
+        <g class="fade" data-s="0">
+          <text x="122" y="148" font-size="31" font-weight="700" fill="var(--navy)" text-anchor="end">Heuristic</text>
+          <text x="122" y="348" font-size="31" font-weight="700" fill="var(--navy)" text-anchor="end">Exact</text>
+          <rect x="135" y="70" width="615" height="145" rx="8" fill="#f1f1f1" stroke="#dcdcdc" />
+          <rect x="135" y="270" width="615" height="145" rx="8" fill="#f1f1f1" stroke="#dcdcdc" />
+          <line x1="172" y1="55" x2="172" y2="430" stroke="#9a9a9a" stroke-width="3" />
+          <line x1="640" y1="55" x2="640" y2="430" stroke="#444" stroke-width="5" stroke-dasharray="9 9" />
+          <text class="fa" x="680" y="46" font-size="43" fill="#333" text-anchor="middle">&#xf11e;</text>
+        </g>
+        <!-- heuristic: the rocket reaches the finish -->
+        <g stroke="var(--green)" stroke-width="4" stroke-linecap="round">
+          <line class="draw" data-s="0" style="--d:.8s" pathLength="1" x1="190" y1="118" x2="530" y2="118" />
+          <line class="draw" data-s="0" style="--d:.85s" pathLength="1" x1="190" y1="142" x2="545" y2="142" />
+          <line class="draw" data-s="0" style="--d:.9s" pathLength="1" x1="190" y1="166" x2="530" y2="166" />
+        </g>
+        <g class="race" data-s="0" style="--d:.7s"><text class="fa" transform="rotate(45 215 142)" x="215" y="162"
+            font-size="56" fill="var(--blue)" text-anchor="middle">&#xf135;</text></g>
+        <text class="fa pop" data-s="0" style="--d:1.9s" x="700" y="158" font-size="42" fill="var(--green)"
+          text-anchor="middle">&#xf058;</text>
+        <!-- exact: barely past the start -->
+        <!-- exact method: the man, his hourglass and the z z z creep forward together -->
+        <g class="slow" data-s="0" style="--d:.7s">
+          <text class="fa" x="215" y="368" font-size="54" fill="#9a9a9a" text-anchor="middle">&#xf29d;</text>
+          <text class="fa" x="290" y="312" font-size="38" fill="#a8a8a8" text-anchor="middle">&#xf252;</text>
+          <text x="320" y="318" font-size="30" font-style="italic" fill="#999">z z z</text>
+        </g>
+        <text class="fa fade" data-s="0" style="--d:2.3s" x="700" y="360" font-size="42" fill="#b0b0b0"
+          text-anchor="middle">&#xf273;</text>
+        <!-- the patient waits -->
+        <g>
+          <text class="fa" x="300" y="508" font-size="45" fill="var(--red2)" text-anchor="middle">&#xf193;</text>
+          <text x="340" y="502" font-size="31" font-style="italic" fill="var(--red2)">“Is my ride coming?”</text>
+        </g>
+      </svg>
+      <style>
+        .race {
+          transform: translateX(0);
+        }
+
+        .race.on {
+          transform: translateX(370px);
+          transition: transform 1.25s cubic-bezier(.55, 0, .2, 1) var(--d), opacity .3s;
+        }
+
+        .slow {
+          transform: translateX(0);
+        }
+
+        .slow.on {
+          transform: translateX(45px);
+          transition: transform 14s linear var(--d);
+        }
+      </style>
+      <div class="ftr"><span>B. Galarza Montenegro | 17/12/26 |</span><img class="dtu"
+          src="assets/dtu_management_logo.png" alt=""><span class="sp"></span><span class="pg"></span></div>
+    </section>
+
+    <!-- ================================================================ 13. RESULTS -->
+    <section class="slide" data-steps="3">
+      <div class="hdr">
+        <h1>Results</h1>
+        <h2>From prototype to production</h2><img class="logo" src="assets/enm-rgb.svg" alt="">
+      </div>
+      <div class="body small" style="left:64px; width:820px; top:210px;">
+        <ul class="tri">
+          <li class="rise" data-s="0"><b>Validated</b> with dispatchers and healthcare providers; <b>unit tests</b>
+            guard feasibility and quality.</li>
+          <li class="rise" data-s="1"><u>Early on</u>: clear gains over <b>manual planning</b> and less <b>dispatcher
+              workload</b>.</li>
+          <li class="rise" data-s="2">Now in <b>production</b> with several clients, on <b>real data</b> (<img
+              src="assets/BE_flag.jpg" alt="" style="height:22px; vertical-align:-2px"> Belgium, <img
+              src="assets/DE_flag.jpg" alt="" style="height:22px; vertical-align:-2px"> Germany): 10–500 requests, 2–30
+            vehicles and shifts, solved in seconds to minutes.</li>
+        </ul>
+      </div>
+      <svg id="chart-results" style="position:absolute; left:900px; top:205px; width:640px; height:400px"></svg>
+      <div class="body center rise" data-s="3" style="left:40px; right:40px; top:722px; font-size:34px">⇒ In practice, a
+        <b>good-enough plan that respects every rule</b> beats an optimal plan for a simplified problem.</div>
+      <div class="ftr"><span>B. Galarza Montenegro | 17/12/26 |</span><img class="dtu"
+          src="assets/dtu_management_logo.png" alt=""><span class="sp"></span><span class="pg"></span></div>
+    </section>
+
+    <!-- ================================================================ 14. PRACTICE AS A REFERENCE POINT -->
+    <section class="slide" data-steps="0">
+      <div class="hdr">
+        <h1>Practice as a reference point</h1>
+        <h2>How well does the literature capture practice?</h2><img class="logo" src="assets/enm-rgb.svg" alt="">
+      </div>
+      <div class="body small fade" data-s="0" style="left:64px; right:64px; top:205px">The company's case shows what a
+        NEMT planner has to handle in practice:<br>
+        a.o. <b>shifts</b>, <b>heterogeneous fleets and loads</b>, <b>compatibility rules</b> and <b>real-time
+          changes</b>.</div>
+      <div class="body center rise" data-s="0" style="--d:.4s; left:0; right:0; top:345px; font-size:41px"><b>How well
+          does the existing literature capture this reality,<br>and what needs improving?</b></div>
+      <div class="qcard flipin" data-s="0" style="--d:.9s;  left:149px"><span class="fa">&#xf002;</span>Do
+        <b>models</b><br>capture these<br>features?</div>
+      <div class="qcard flipin" data-s="0" style="--d:1.05s; left:483px"><span class="fa">&#xf522;</span>Do
+        <b>methods</b><br>handle dynamic,<br>uncertain data?</div>
+      <div class="qcard flipin" data-s="0" style="--d:1.2s; left:817px"><span class="fa">&#xf1c0;</span>Are there
+        <b>data</b><br>and <b>benchmarks</b><br>to compare?</div>
+      <div class="qcard flipin" data-s="0" style="--d:1.35s; left:1151px"><span class="fa">&#xf275;</span>Are
+        results<br><b>used in</b><br><b>practice</b>?</div>
+      <div class="ftr"><span>B. Galarza Montenegro | 17/12/26 |</span><img class="dtu"
+          src="assets/dtu_management_logo.png" alt=""><span class="sp"></span><span class="pg"></span></div>
+    </section>
+
+    <!-- ================================================================ 15. WHY A NEW REVIEW -->
+    <section class="slide" data-steps="0">
+      <div class="hdr">
+        <h1>Why a new review?</h1>
+        <h2>Existing reviews cover only parts of NEMT</h2><img class="logo" src="assets/enm-rgb.svg" alt="">
+      </div>
+      <div class="rv" id="rv"></div>
+      <div class="legend" style="left:600px; top:520px">
+        <span><span class="k" style="background:#E8F2DC; color:var(--green)">&#xf00c;</span>Yes</span>
+        <span><span class="k"
+            style="background:#FFF0DB; color:#b26b00; font-family:var(--font); font-weight:700; font-size:25px">∼</span>Partial</span>
+        <span><span class="k" style="background:#EBEBEB; color:#aaa">&#xf00d;</span>No</span>
+      </div>
+      <div class="body small" style="left:100px; right:100px; top:600px">⇒ The NEMT literature is <b>scattered</b>
+        across dial-a-ride/paratransit, pre-/post-, inter- and intra-hospital transport and material flows. No review
+        brings these streams together.</div>
+      <div class="foot" style="position:absolute; left:100px; top:770px; font-size:23px"><sup>†</sup>Grieco et al.
+        (2021), Chabouh et al. (2023), Masmoudi et al. (2024), Atta et al. (2025): nurse-to-patient routing.</div>
+      <div class="ftr"><span>B. Galarza Montenegro | 17/12/26 |</span><img class="dtu"
+          src="assets/dtu_management_logo.png" alt=""><span class="sp"></span><span class="pg"></span></div>
+    </section>
+
+    <!-- ================================================================ 16. WHICH STUDIES -->
+    <section class="slide" data-steps="2">
+      <div class="hdr">
+        <h1>Which studies?</h1>
+        <h2>OR studies that plan non-emergency medical transport</h2><img class="logo" src="assets/enm-rgb.svg" alt="">
+      </div>
+      <div class="body small inc rise" data-s="1" style="left:64px; width:800px; top:170px; font-size:33px">
+        <div style="color:var(--green); font-weight:700; margin-bottom:10px"><span class="fa">&#xf00c;</span> Included
+        </div>
+        <ul style="list-style:none; margin:0; padding:0">
+          <li><span class="fa">&#xf274;</span><span><b>scheduled</b>, non-emergency transport,</span></li>
+          <li><span class="fa">&#xf0f8;</span><span><b>pre-/post-</b>, <b>inter-</b> and <b>intra-hospital</b>,</span>
+          </li>
+          <li><span class="fa">&#xf193;</span><span><b>patients</b> and/or <b>equipment</b> (samples, tools),</span>
+          </li>
+          <li><span class="fa">&#xf085;</span><span>solved with <b>OR / optimisation</b>.</span></li>
+        </ul>
+      </div>
+      <div class="body small exc rise" data-s="0" style="left:860px; right:64px; top:170px; font-size:33px">
+        <div style="color:var(--red2); font-weight:700; margin-bottom:10px"><span class="fa">&#xf00d;</span> Excluded
+        </div>
+        <ul style="list-style:none; margin:0; padding:0">
+          <li><span class="fa">&#xf0f9;</span><span>emergency services,</span></li>
+          <li><span class="fa">&#xf82f;</span><span>home healthcare (staff travel),</span></li>
+          <li><span class="fa">&#xf05e;</span><span>no transport decisions (e.g., triage, tele-health).</span></li>
+        </ul>
+      </div>
+      <div class="body rise" data-s="1" style="--d:.2s; left:64px; right:64px; top:442px; font-size:33px">⇒ The scope of
+        a <b>transport operator</b> such as the company, wherever the trip takes place.</div>
+      <svg style="position:absolute; left:50px; top:478px; width:1500px; height:360px" viewBox="0 0 1500 360">
+        <defs>
+          <marker id="ah16" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" fill="#1B3660" />
+          </marker>
+        </defs>
+        <g font-size="27" text-anchor="middle">
+          <g class="pop" data-s="2" style="--d:0s">
+            <rect x="10" y="125" width="220" height="125" rx="10" fill="var(--facil)" stroke="var(--navy)"
+              stroke-width="2" />
+            <text x="120" y="170" font-size="38" font-weight="700">
+              <tspan class="cnt" data-from="0" data-to="741" data-dur="450">741</tspan>
+              <tspan font-size="27" font-weight="400"> records</tspan>
+            </text>
+            <text x="120" y="202">WoS 267</text><text x="120" y="228">Scopus 474</text>
+          </g>
+          <g class="pop" data-s="2" style="--d:.12s">
+            <rect x="330" y="125" width="220" height="125" rx="10" fill="var(--facil)" stroke="var(--navy)"
+              stroke-width="2" />
+            <text x="440" y="170" font-size="38" font-weight="700">
+              <tspan class="cnt" data-from="741" data-to="583" data-dur="450">583</tspan>
+            </text>
+            <text x="440" y="202">unique records</text><text x="440" y="228">screened</text>
+          </g>
+          <g class="pop" data-s="2" style="--d:.24s">
+            <rect x="650" y="125" width="220" height="125" rx="10" fill="var(--facil)" stroke="var(--navy)"
+              stroke-width="2" />
+            <text x="760" y="170" font-size="38" font-weight="700">
+              <tspan class="cnt" data-from="583" data-to="77" data-dur="450">77</tspan>
+            </text>
+            <text x="760" y="202">meet criteria</text><text x="760" y="228">(title/abstract)</text>
+          </g>
+          <g class="pop" data-s="2" style="--d:.36s">
+            <rect x="970" y="125" width="220" height="125" rx="10" fill="var(--facil)" stroke="var(--navy)"
+              stroke-width="2" />
+            <text x="1080" y="170" font-size="38" font-weight="700">
+              <tspan class="cnt" data-from="77" data-to="60" data-dur="450">60</tspan>
+            </text>
+            <text x="1080" y="202">after full-text</text><text x="1080" y="228">review</text>
+          </g>
+          <g class="pop" data-s="2" style="--d:.46s">
+            <rect x="950" y="10" width="260" height="72" rx="10" fill="#f4f4f4" stroke="#999" stroke-width="2" />
+            <text x="1080" y="40" font-weight="700">+21 <tspan font-weight="400">manual search</tspan></text><text
+              x="1080" y="66">&amp; snowballing</text>
+          </g>
+          <g class="pop" data-s="2" style="--d:.56s">
+            <rect x="1270" y="125" width="220" height="125" rx="10" fill="var(--home)" stroke="var(--green)"
+              stroke-width="3" />
+            <text x="1380" y="180" font-size="40" font-weight="700">
+              <tspan class="cnt" data-from="60" data-to="81" data-dur="450">81</tspan>
+              <tspan font-size="29"> studies</tspan>
+            </text>
+            <text x="1380" y="214" font-size="24">1995 – Jan. 2026</text>
+          </g>
+        </g>
+        <g stroke="var(--navy)" stroke-width="2.5" fill="none" marker-end="url(#ah16)">
+          <path class="fade" data-s="2" style="--d:.06s" d="M234,187 H324" />
+          <path class="fade" data-s="2" style="--d:.18s" d="M554,187 H644" />
+          <path class="fade" data-s="2" style="--d:.3s" d="M874,187 H964" />
+          <path class="fade" data-s="2" style="--d:.5s" d="M1194,187 H1264" />
+          <path class="fade" data-s="2" style="--d:.5s" d="M1214,46 H1380 V119" />
+        </g>
+        <g font-size="21" fill="var(--red2)" text-anchor="middle">
+          <g class="fade" data-s="2" style="--d:.1s"><text x="280" y="285">−158</text><text x="280"
+              y="306">duplicates</text></g>
+          <g class="fade" data-s="2" style="--d:.22s"><text x="600" y="285">−506</text><text x="600" y="306">out of
+              scope</text></g>
+          <g class="fade" data-s="2" style="--d:.34s"><text x="920" y="285">−17</text><text x="920" y="306">full
+              text</text></g>
+        </g>
+        <text class="fade" data-s="2" style="--d:.6s" x="750" y="348" font-size="20" fill="#666"
+          text-anchor="middle">Web of Science + Scopus, January 2026</text>
+      </svg>
+      <div class="ftr"><span>B. Galarza Montenegro | 17/12/26 |</span><img class="dtu"
+          src="assets/dtu_management_logo.png" alt=""><span class="cite">Galarza Montenegro, Sörensen &amp; Melo.
+          <i>NEMT planning: a systematic scoping literature review.</i> Working paper, 2026.</span><span class="pg"></span></div>
+    </section>
+
+    <!-- ================================================================ 17. DATA EXTRACTION -->
+    <section class="slide" data-steps="2">
+      <div class="hdr">
+        <h1>Data extraction</h1>
+        <h2>LLM-assisted, human-verified</h2><img class="logo" src="assets/enm-rgb.svg" alt="">
+      </div>
+      <svg style="position:absolute; left:235px; top:160px; width:1130px; height:330px" viewBox="0 0 1130 330">
+        <defs>
+          <marker id="ah17" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" fill="#1B3660" />
+          </marker>
+          <path id="p1" d="M210,165 H245 V85 H560 V165 H700 V55 H860" />
+          <path id="p2" d="M210,165 H700 V275 H860" />
+          <path id="p3" d="M210,165 H245 V245 H560 V165 H700 V55 H860" />
+        </defs>
+        <g stroke="var(--navy)" stroke-width="2.5" fill="none" marker-end="url(#ah17)">
+          <path d="M210,165 H245 V85 H296" />
+          <path d="M210,165 H296" />
+          <path d="M210,165 H245 V245 H296" />
+          <path d="M520,85 H560 V165 H596" />
+          <path d="M520,165 H596" />
+          <path d="M520,245 H560 V165" />
+          <path d="M700,95 V55 H856" />
+          <path d="M700,235 V275 H856" />
+        </g>
+        <!-- data flowing through the pipeline -->
+        <g class="fade" data-s="0" style="--d:.15s" fill="var(--green)">
+          <circle r="7">
+            <animateMotion dur="4.5s" repeatCount="indefinite">
+              <mpath href="#p1" />
+            </animateMotion>
+          </circle>
+          <circle r="7">
+            <animateMotion dur="4.5s" begin="-1.5s" repeatCount="indefinite">
+              <mpath href="#p3" />
+            </animateMotion>
+          </circle>
+          <circle r="7">
+            <animateMotion dur="4.5s" begin="-3s" repeatCount="indefinite">
+              <mpath href="#p1" />
+            </animateMotion>
+          </circle>
+          <circle r="7" fill="#d89b2b">
+            <animateMotion dur="5s" begin="-2.2s" repeatCount="indefinite">
+              <mpath href="#p2" />
+            </animateMotion>
+          </circle>
+        </g>
+        <g font-size="27" text-anchor="middle">
+          <g>
+            <rect x="0" y="105" width="210" height="120" rx="10" fill="var(--facil)" stroke="var(--navy)"
+              stroke-width="2.5" />
+            <text x="105" y="150" font-weight="700">81 studies</text><text x="105" y="178">× 27 fields</text><text
+              x="105" y="205">same prompt</text>
+          </g>
+          <g font-family="ui-monospace, Menlo, monospace" font-size="21">
+            <rect x="300" y="60" width="220" height="50" rx="8" fill="var(--facil)" stroke="var(--navy)"
+              stroke-width="2.5" /><text x="410" y="92" style="font-family:ui-monospace,Menlo,monospace">Claude Opus
+              4.6</text>
+            <rect x="300" y="140" width="220" height="50" rx="8" fill="var(--facil)" stroke="var(--navy)"
+              stroke-width="2.5" /><text x="410" y="172" style="font-family:ui-monospace,Menlo,monospace">o3</text>
+            <rect x="300" y="220" width="220" height="50" rx="8" fill="var(--facil)" stroke="var(--navy)"
+              stroke-width="2.5" /><text x="410" y="252" style="font-family:ui-monospace,Menlo,monospace">Gemini 2.5
+              Pro</text>
+          </g>
+          <text x="410" y="300" font-size="21" fill="#555">value + quote + page</text>
+          <g>
+            <path d="M700,95 L800,165 L700,235 L600,165 Z" fill="var(--facil)" stroke="var(--navy)"
+              stroke-width="2.5" />
+            <text x="700" y="160" font-size="25">all three</text><text x="700" y="186" font-size="25">agree?</text>
+          </g>
+          <g>
+            <rect x="860" y="15" width="270" height="80" rx="10" fill="var(--home)" stroke="var(--green)"
+              stroke-width="2.5" />
+            <text x="995" y="50">1 researcher</text><text x="995" y="77">(double-check)</text>
+          </g>
+          <g>
+            <rect x="860" y="235" width="270" height="80" rx="10" fill="var(--ops)" stroke="var(--navy)"
+              stroke-width="2.5" />
+            <text x="995" y="270">2 researchers</text><text x="995" y="297">(+ 3rd if needed)</text>
+          </g>
+          <text x="780" y="44" font-size="22" font-weight="700" fill="var(--navy)">yes</text>
+          <text x="780" y="300" font-size="22" font-weight="700" fill="var(--navy)">no</text>
+        </g>
+      </svg>
+      <div class="body center" style="left:0; right:0; top:505px; font-size:36px">A standardized single prompt with
+        <b>27 categorical fields</b>.</div>
+      <div class="stats rise" data-s="1">
+        <div>
+          <div class="v"><span class="cnt" data-from="0" data-to="82">82</span>–<span class="cnt" data-from="0"
+              data-to="84">84</span>%</div>
+          <div class="c">accuracy of each LLM alone*</div>
+        </div>
+        <div>
+          <div class="v"><span class="cnt" data-from="0" data-to="76">76</span>%</div>
+          <div class="c">of values: all three agree</div>
+        </div>
+        <div>
+          <div class="v"><span class="cnt" data-from="0" data-to="96">96</span>%</div>
+          <div class="c">of those agreed values correct</div>
+        </div>
+      </div>
+      <div class="body center fade" data-s="1" style="--d:.6s; left:0; right:0; top:720px; font-size:23px; color:#888">*
+        vs. human-verified values: 23 categorical fields × 81 studies = 1,863 values per model.</div>
+      <div class="body center rise" data-s="2" style="left:0; right:0; top:765px; font-size:37px">⇒ LLMs as a
+        <b>decision-support tool</b>, not as the judge.</div>
+      <div class="body center fade" data-s="2" style="--d:.3s; left:0; right:0; top:815px; font-size:27px; color:#777">Reusable: the same pipeline works for any structured literature review.</div>
+      <div class="ftr"><span>B. Galarza Montenegro | 17/12/26 |</span><img class="dtu"
+          src="assets/dtu_management_logo.png" alt=""><span class="cite">Galarza Montenegro, Sörensen &amp; Melo.
+          <i>NEMT planning: a systematic scoping literature review.</i> Working paper, 2026.</span><span class="pg"></span></div>
+    </section>
+
+    <!-- ================================================================ 18. THE CORPUS -->
+    <section class="slide" data-steps="0">
+      <div class="hdr">
+        <h1>The corpus</h1>
+        <h2>A growing field, mostly in Europe and North America</h2><img class="logo" src="assets/enm-rgb.svg" alt="">
+      </div>
+      <svg id="chart-corpus" style="position:absolute; left:50px; top:185px; width:640px; height:400px"></svg>
+      <div class="body fade" data-s="0" style="--d:1s; left:64px; width:640px; top:610px; font-size:33px">
+        <b><span class="cnt" data-from="0" data-to="81">81</span> studies</b>: 53 journal, 26 conference, 2
+        chapters.<br>
+        Authors from <b><span class="cnt" data-from="0" data-to="28">28</span> countries</b>; data from <b><span
+            class="cnt" data-from="0" data-to="46">46</span> distinct places</b>.
+      </div>
+      <img class="right" data-s="0" style="--d:.5s; position:absolute; left:800px; top:170px; width:700px"
+        src="assets/map_affiliations_timeline.gif" data-restart="assets/map_affiliations_timeline.gif"
+        alt="Map of author affiliations, year by year">
+      <img class="right" data-s="0" style="--d:.9s; position:absolute; left:800px; top:480px; width:700px"
+        src="assets/map_datasets_timeline.gif" data-restart="assets/map_datasets_timeline.gif"
+        alt="Map of dataset locations, year by year">
+      <div class="body center rise" data-s="0" style="--d:1.4s; left:0; right:0; top:800px; font-size:34px">⇒ Mostly <b>pre-/post-hospital patient routing</b>, solved with <b>metaheuristics</b>.</div>
+      <div class="ftr"><span>B. Galarza Montenegro | 17/12/26 |</span><img class="dtu"
+          src="assets/dtu_management_logo.png" alt=""><span class="cite">Galarza Montenegro, Sörensen &amp; Melo.
+          <i>NEMT planning: a systematic scoping literature review.</i> Working paper, 2026.</span><span class="pg"></span></div>
+    </section>
+
+    <!-- ================================================================ 19. WHAT THE LITERATURE MODELS -->
+    <section class="slide" data-steps="0">
+      <div class="hdr"><h1>What the literature models</h1><h2>Transport settings, transported flows and problem classes</h2><img class="logo" src="assets/enm-rgb.svg" alt=""></div>
+      <div class="body center fade" data-s="0" style="left:20px; width:500px; top:200px; font-size:30px"><b>Transport setting</b></div>
+      <div class="body center fade" data-s="0" style="left:540px; width:520px; top:200px; font-size:30px"><b>Transported flow</b></div>
+      <div class="body center fade" data-s="0" style="left:1080px; width:500px; top:200px; font-size:30px"><b>Problem class</b></div>
+      <svg id="chart-a2-set" style="position:absolute; left:20px; top:250px; width:500px; height:380px"></svg>
+      <svg id="chart-a2-flow" style="position:absolute; left:540px; top:250px; width:520px; height:380px"></svg>
+      <svg id="chart-a2-prob" style="position:absolute; left:1080px; top:250px; width:500px; height:380px"></svg>
+      <div class="body center rise" data-s="0" style="--d:1.2s; left:0; right:0; top:660px; font-size:34px">⇒ Mostly <b>pre-/post-hospital patient routing</b>, close to the <b>dial-a-ride problem</b>.</div>
+      <div class="body center" style="left:0; right:0; top:718px; font-size:22px; color:#888">Studies of 81; a study can count in more than one category.</div>
+      <div class="ftr"><span>B. Galarza Montenegro | 17/12/26 |</span><img class="dtu" src="assets/dtu_management_logo.png" alt=""><span class="cite">Galarza Montenegro, Sörensen &amp; Melo. <i>NEMT planning: a systematic scoping literature review.</i> Working paper, 2026.</span><span class="pg"></span></div>
+    </section>
+
+    <!-- ================================================================ 20. HOW IT IS SOLVED AND TESTED -->
+    <section class="slide" data-steps="0">
+      <div class="hdr"><h1>How it is solved and tested</h1><h2>Solution methods, data and real-world use</h2><img class="logo" src="assets/enm-rgb.svg" alt=""></div>
+      <div class="body center fade" data-s="0" style="left:40px; width:760px; top:200px; font-size:30px"><b>Solution method</b></div>
+      <svg id="chart-a3-meth" style="position:absolute; left:40px; top:250px; width:760px; height:470px"></svg>
+      <div class="body" style="left:840px; right:60px; top:270px">
+        <ul class="ic">
+          <li class="rise" data-s="0" style="--d:.8s"><span class="badge">&#xf1c0;</span><span><b><span class="cnt" data-from="0" data-to="75">75</span>%</b> (61 of 81) test on <b>real</b> (31) or <b>synthetic-realistic</b> (30) data.</span></li>
+          <li class="rise" data-s="0" style="--d:1.0s"><span class="badge">&#xf783;</span><span>Planning horizon: <b>full day</b> in 49 studies, <b>real-time</b> in 17.</span></li>
+          <li class="rise" data-s="0" style="--d:1.2s"><span class="badge">&#xf275;</span><span>Real-world use: <b>5</b> in use, 3 planned, 2 pilots; <b>72</b> (89%) report none.</span></li>
+        </ul>
+      </div>
+      <div class="body center rise" data-s="0" style="--d:1.4s; left:0; right:0; top:745px; font-size:34px">⇒ Many methods and realistic data, but <b>little evidence of use</b> in practice.</div>
+      <div class="body center" style="left:0; right:0; top:800px; font-size:22px; color:#888">Studies of 81; a study can count in more than one category.</div>
+      <div class="ftr"><span>B. Galarza Montenegro | 17/12/26 |</span><img class="dtu" src="assets/dtu_management_logo.png" alt=""><span class="cite">Galarza Montenegro, Sörensen &amp; Melo. <i>NEMT planning: a systematic scoping literature review.</i> Working paper, 2026.</span><span class="pg"></span></div>
+    </section>
+
+    <!-- ================================================================ 21. GAP 1 -->
+    <section class="slide" data-steps="0">
+      <div class="hdr">
+        <h1>Gap 1 | Realism</h1>
+        <h2>The field grew, but the models got simpler</h2><img class="logo" src="assets/enm-rgb.svg" alt="">
+      </div>
+      <svg id="chart-gap1" style="position:absolute; left:40px; top:165px; width:740px; height:640px"></svg>
+      <div class="body small" style="left:800px; right:60px; top:250px">
+        <ul class="ic">
+          <li class="rise" data-s="0" style="--d:1.9s"><span class="badge">&#xf275;</span><span>Fleet mix, shifts and
+              load types are <b>non-negotiable</b> for transport companies.</span></li>
+          <li class="rise" data-s="0" style="--d:2.2s"><span class="badge">&#xf201;</span><span>The literature <b>more
+                than doubled</b>, but the <b>share</b> modelling these features <b>dropped</b>.</span></li>
+          <li class="rise" data-s="0" style="--d:2.5s"><span class="badge">&#xf24e;</span><span>Fewer models make
+              trade-offs explicit (efficiency, service, patient experience), although NEMT has many stakeholders.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="ftr"><span>B. Galarza Montenegro | 17/12/26 |</span><img class="dtu"
+          src="assets/dtu_management_logo.png" alt=""><span class="cite">Galarza Montenegro, Sörensen &amp; Melo.
+          <i>NEMT planning: a systematic scoping literature review.</i> Working paper, 2026.</span><span class="pg"></span></div>
+    </section>
+
+    <!-- ================================================================ 22. GAP 2 -->
+    <section class="slide" data-steps="0">
+      <div class="hdr">
+        <h1>Gap 2 | Solution methods</h1>
+        <h2>Built for a static, deterministic snapshot</h2><img class="logo" src="assets/enm-rgb.svg" alt="">
+      </div>
+      <svg id="chart-gap2" style="position:absolute; left:40px; top:165px; width:740px; height:640px"></svg>
+      <div class="body small" style="left:800px; right:60px; top:215px">
+        <ul class="ic">
+          <li class="rise" data-s="0" style="--d:1.9s"><span class="badge">&#xf275;</span><span>In practice, trips are
+              added and cancelled, appointments run late, traffic varies: the plan changes <b>all day</b>.</span></li>
+          <li class="rise" data-s="0" style="--d:2.2s"><span class="badge">&#xf522;</span><span>Yet <b>96%</b> of recent
+              studies are deterministic. <b>Dynamic ≠ uncertain</b>: 17 of the 20 dynamic studies re-solve each snapshot
+              as if certain.</span></li>
+          <li class="rise" data-s="0" style="--d:2.5s"><span class="badge">&#xf085;</span><span>Custom exact methods
+              fade, while <b>solver-only</b> studies persist: results tied to one formulation, little structural
+              insight.</span></li>
+        </ul>
+      </div>
+      <div class="ftr"><span>B. Galarza Montenegro | 17/12/26 |</span><img class="dtu"
+          src="assets/dtu_management_logo.png" alt=""><span class="cite">Galarza Montenegro, Sörensen &amp; Melo.
+          <i>NEMT planning: a systematic scoping literature review.</i> Working paper, 2026.</span><span class="pg"></span></div>
+    </section>
+
+    <!-- ================================================================ 23. LITERATURE VS A REAL CASE -->
+    <section class="slide" data-steps="0">
+      <div class="hdr">
+        <h1>The literature vs. a real case</h1>
+        <h2>How common are the company's features in the corpus?</h2><img class="logo" src="assets/enm-rgb.svg" alt="">
+      </div>
+      <table class="tbl feat" style="position:absolute; left:70px; top:165px; width:1460px">
+        <tr class="top fade" data-s="0">
+          <th>Feature</th>
+          <th style="text-align:right">Studies (of 81)</th>
+          <th></th>
+          <th style="text-align:center">In practice</th>
+        </tr>
+        <tbody id="feat-rows"></tbody>
+      </table>
+      <div class="fade" data-s="0" style="--d:1.6s; position:absolute; left:70px; top:680px; font-size:22px; color:#888">* Not modelled explicitly: absorbed by real-time re-optimisation, context trips and dispatchers.</div>
+      <div class="body center rise" data-s="0" style="--d:1.8s; left:0; right:0; top:714px; font-size:33px">Real operational data in <b>31</b> studies (38%).</div>
+      <div class="body center rise" data-s="0" style="--d:2.1s; left:0; right:0; top:770px; font-size:34px">⇒ Features that are <b>non-negotiable in practice</b> appear in a <b>minority</b> of the literature.</div>
+      <div class="ftr"><span>B. Galarza Montenegro | 17/12/26 |</span><img class="dtu"
+          src="assets/dtu_management_logo.png" alt=""><span class="cite">Galarza Montenegro, Sörensen &amp; Melo.
+          <i>NEMT planning: a systematic scoping literature review.</i> Working paper, 2026.</span><span class="pg"></span></div>
+    </section>
+
+    <!-- ================================================================ 24. GAP 3 -->
+    <section class="slide" data-steps="0">
+      <div class="hdr">
+        <h1>Gap 3 | Reproducibility</h1>
+        <h2>Results are published, tools are not</h2><img class="logo" src="assets/enm-rgb.svg" alt="">
+      </div>
+      <div class="body center fade" data-s="0" style="left:60px; width:640px; top:172px; font-size:33px"><b>What the 81
+          studies release</b></div>
+      <svg id="waffle3" style="position:absolute; left:130px; top:225px; width:500px; height:500px"
+        viewBox="0 0 500 500"></svg>
+      <div class="legend fade" data-s="0"
+        style="--d:2s; left:110px; top:745px; flex-wrap:wrap; width:560px; gap:10px 26px; font-size:25px">
+        <span><span class="k" style="background:var(--relboth); width:22px; height:22px"></span>code + data (<span
+            class="cnt" data-from="0" data-to="3">3</span>)</span>
+        <span><span class="k" style="background:var(--relcode); width:22px; height:22px"></span>code (1)</span>
+        <span><span class="k" style="background:var(--reldata); width:22px; height:22px"></span>data (<span class="cnt"
+            data-from="0" data-to="12">12</span>)</span>
+        <span><span class="k" style="background:var(--empty); width:22px; height:22px"></span>nothing (<span class="cnt"
+            data-from="0" data-to="65">65</span>)</span>
+      </div>
+      <div class="body small" style="left:780px; right:70px; top:280px">
+        <ul class="ic">
+          <li class="rise" data-s="0" style="--d:1.9s"><span class="badge">&#xf1c0;</span><span>Only <b>16 of 81</b>
+              studies release anything; 3 of those links are already broken.</span></li>
+          <li class="rise" data-s="0" style="--d:2.2s"><span class="badge">&#xf01e;</span><span>Everyone <b>rebuilds the
+                same stack</b>: preprocessing, geocoding, travel-time matrices, map interfaces.</span></li>
+          <li class="rise" data-s="0" style="--d:2.5s"><span class="badge">&#xf128;</span><span>Why? Engineering effort,
+              incentives that reward novelty, no path from paper to maintained tool.</span></li>
+        </ul>
+      </div>
+      <div class="ftr"><span>B. Galarza Montenegro | 17/12/26 |</span><img class="dtu"
+          src="assets/dtu_management_logo.png" alt=""><span class="cite">Galarza Montenegro, Sörensen &amp; Melo.
+          <i>NEMT planning: a systematic scoping literature review.</i> Working paper, 2026.</span><span class="pg"></span></div>
+    </section>
+
+    <!-- ================================================================ 25. GAP 4 -->
+    <section class="slide" data-steps="0">
+      <div class="hdr">
+        <h1>Gap 4 | Implementation</h1>
+        <h2>More papers, not more deployments</h2><img class="logo" src="assets/enm-rgb.svg" alt="">
+      </div>
+      <div class="body center fade" data-s="0" style="left:60px; width:640px; top:172px; font-size:33px"><b>Studies
+          reporting real-world uptake</b></div>
+      <svg id="waffle4" style="position:absolute; left:80px; top:240px; width:640px; height:520px"
+        viewBox="0 0 640 520"></svg>
+      <div class="body small" style="left:780px; right:70px; top:265px">
+        <ul class="ic">
+          <li class="rise" data-s="0" style="--d:2.1s"><span class="badge">&#xf201;</span><span>Publications more than
+              doubled; deployments stayed at <b>about three per decade</b>.</span></li>
+          <li class="rise" data-s="0" style="--d:2.4s"><span class="badge">&#xf0f8;</span><span>Intra-hospital 18% vs.
+              pre-/post-hospital 4%: one institution means fewer data-sharing and integration barriers.</span></li>
+          <li class="rise" data-s="0" style="--d:2.7s"><span class="badge">&#xf275;</span><span>What it took in
+              practice: validation with dispatchers, unit tests, integration in the platform, edge cases left to
+              humans.</span></li>
+        </ul>
+      </div>
+      <div class="ftr"><span>B. Galarza Montenegro | 17/12/26 |</span><img class="dtu"
+          src="assets/dtu_management_logo.png" alt=""><span class="cite">Galarza Montenegro, Sörensen &amp; Melo.
+          <i>NEMT planning: a systematic scoping literature review.</i> Working paper, 2026.</span><span class="pg"></span></div>
+    </section>
+
+    <!-- ================================================================ 26. NEXT STEPS -->
+    <section class="slide" data-steps="4">
+      <div class="hdr">
+        <h1>Next steps</h1>
+        <h2>From the gaps to a research agenda</h2><img class="logo" src="assets/enm-rgb.svg" alt="">
+      </div>
+      <div class="colhdr fade" data-s="0" style="left:80px; width:370px; top:165px">Gap (literature)</div>
+      <div class="colhdr fade" data-s="1" style="left:560px; width:980px; top:165px">Next step</div>
+      <div class="gbox left" data-s="0" data-hl="1" style="top:215px; --d:.1s">1. Realism gap</div>
+      <div class="gbox left" data-s="0" data-hl="2" style="top:370px; --d:.2s">2. Solution-method gap</div>
+      <div class="gbox left" data-s="0" data-hl="3" style="top:525px; --d:.3s">3. Reproducibility gap</div>
+      <div class="gbox left" data-s="0" data-hl="4" style="top:680px; --d:.4s">4. Implementation gap</div>
+      <svg style="position:absolute; left:450px; top:215px; width:110px; height:600px" viewBox="0 0 110 600">
+        <defs>
+          <marker id="ah25" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" fill="#1B3660" />
+          </marker>
+        </defs>
+        <g stroke="var(--navy)" stroke-width="3" fill="none">
+          <line class="draw" data-s="1" pathLength="1" x1="8" y1="70" x2="100" y2="70" />
+          <line class="fade" data-s="1" style="--d:.5s" x1="8" y1="70" x2="102" y2="70" stroke="none" stroke-width="3"
+            marker-end="url(#ah25)" />
+          <line class="draw" data-s="2" pathLength="1" x1="8" y1="225" x2="100" y2="225" />
+          <line class="fade" data-s="2" style="--d:.5s" x1="8" y1="225" x2="102" y2="225" stroke="none" stroke-width="3"
+            marker-end="url(#ah25)" />
+          <line class="draw" data-s="3" pathLength="1" x1="8" y1="380" x2="100" y2="380" />
+          <line class="fade" data-s="3" style="--d:.5s" x1="8" y1="380" x2="102" y2="380" stroke="none" stroke-width="3"
+            marker-end="url(#ah25)" />
+          <line class="draw" data-s="4" pathLength="1" x1="8" y1="535" x2="100" y2="535" />
+          <line class="fade" data-s="4" style="--d:.5s" x1="8" y1="535" x2="102" y2="535" stroke="none" stroke-width="3"
+            marker-end="url(#ah25)" />
+        </g>
+      </svg>
+      <div class="nbox right" data-s="1" style="top:215px; --d:.3s"><span class="fa">&#xf0e8;</span><span><b>A family of
+            NEMT models</b>: a shared core plus setting-specific features, defined with transport operators, hospitals
+          and software providers.</span></div>
+      <div class="nbox right" data-s="2" style="top:370px; --d:.3s"><span class="fa">&#xf2db;</span><span><b>Methods for
+            static and real-time NEMT</b>: AI-assisted algorithm design (automatic configuration, LLM-assisted heuristic
+          components) and recourse under uncertainty.</span></div>
+      <div class="nbox right" data-s="3" style="top:525px; --d:.3s"><span class="fa">&#xf1c0;</span><span><b>Open
+            benchmarks</b>: an open-source instance generator on real road networks (OpenStreetMap + OSRM), calibrated
+          with partner data; versioned releases.</span></div>
+      <div class="nbox right" data-s="4" style="top:680px; --d:.3s"><span class="fa">&#xf275;</span><span><b>Validation
+            with practice</b>: replay of operational weeks against current dispatching (on-time service, delay,
+          rejections, utilisation, runtime).</span></div>
+      <div class="ftr"><span>B. Galarza Montenegro | 17/12/26 |</span><img class="dtu"
+          src="assets/dtu_management_logo.png" alt=""><span class="sp"></span><span class="pg"></span></div>
+    </section>
+
+
+    <!-- ================================================================ 27. THANK YOU -->
+    <section class="slide dark" data-steps="0">
+      <svg class="bgnet" viewBox="0 0 1600 900" preserveAspectRatio="none">
+        <g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="2.5">
+          <path id="bh1" d="M-50,720 C300,640 500,800 820,700 S1300,560 1650,650" />
+          <path id="bh2" d="M-50,170 C250,250 520,110 760,200 S1250,300 1650,190" />
+          <path id="bh3" d="M1720,840 C1400,770 1300,610 1180,520 S900,380 700,-50" />
+        </g>
+        <g fill="rgba(140,200,60,.55)">
+          <circle r="5">
+            <animateMotion dur="19s" repeatCount="indefinite">
+              <mpath href="#bh1" />
+            </animateMotion>
+          </circle>
+          <circle r="4">
+            <animateMotion dur="23s" begin="-9s" repeatCount="indefinite">
+              <mpath href="#bh2" />
+            </animateMotion>
+          </circle>
+          <circle r="5">
+            <animateMotion dur="21s" begin="-13s" repeatCount="indefinite">
+              <mpath href="#bh3" />
+            </animateMotion>
+          </circle>
+        </g>
+      </svg>
+      <div class="tcol">
+        <img class="ulogo fade" data-s="0" src="assets/enm-white.svg" alt="University of Antwerp, ENM">
+        <div class="tt rise" data-s="0" style="--d:.2s; margin-top:60px">Thank you for your attention!</div>
+        <div class="st rise" data-s="0" style="--d:.35s">Any questions?</div>
+        <div class="au rise" data-s="0" style="--d:.5s; margin-top:40px">Bryan David Galarza Montenegro</div>
+        <div class="in rise" data-s="0" style="--d:.6s"><img src="assets/antor_logo_white.png" alt="">ANT/OR | Antwerp
+          Operations Research Group</div>
+        <img class="ev fade" data-s="0" style="--d:.8s; margin-top:30px" src="assets/dtu_management_logo_white.png"
+          alt="DTU Management">
+        <div class="dt fade" data-s="0" style="--d:.9s">December 17, 2026</div>
+        <div class="em fade" data-s="0" style="--d:1.1s"><span class="fa">&#xf0e0;</span>&nbsp;
+          bryan.galarzamontenegro@uantwerpen.be</div>
+      </div>
+    </section>
+
+
+
+
+
+  </div>
+
+  <div id="black"></div>
+  <div id="nav"><button id="grid" title="Slide overview (O)">&#xf00a;</button><button id="prev"
+      title="Back (←)">&#xf053;</button><button id="full" title="Full screen (F)">&#xf065;</button><button id="next"
+      title="Next (→ / space / click)">&#xf054;</button></div>
+  <div id="bar"></div>
+  <div id="hint">→ / space / click: next · ←: back · F: full screen · T: font · B: black screen · O: overview · number +
+    Enter: go to slide</div>
+  <div id="toast"></div>
+
+  <script src="deck.js?v=16"></script>
+  <script>
+    /* ---------------- charts and tables, built from the same numbers as the PDF ---------------- */
+    const blue = 'var(--blue)', green = 'var(--green)';
+
+    // slide 13: improvements over manual planning
+    Deck.bars(document.getElementById('chart-results'), {
+      w: 640, h: 400, labelW: 250, max: 27, step: 1, unit: '%', ticks: [0, 10, 20], xlabel: 'Improvement (%)', delay: .2, barW: 38,
+      labelFont: 27, valueFont: 25,
+      rows: [{ label: 'Scheduling timeliness', v: 23 }, { label: 'Empty driving time', v: 15 }, { label: 'Rejected requests', v: 10 }, { label: 'Idle time', v: 10 }]
+    });
+
+    // slide 18: studies per period
+    Deck.bars(document.getElementById('chart-corpus'), {
+      w: 640, h: 400, labelW: 150, max: 33, ticks: [0, 10, 20, 30], xlabel: 'studies', delay: .2, barW: 34, labelFont: 25,
+      rows: [{ label: '1995–2000', v: 4 }, { label: '2001–2005', v: 1 }, { label: '2006–2010', v: 7 }, { label: '2011–2015', v: 16 }, { label: '2016–2020', v: 22 }, { label: '2021–2026', v: 31 }]
+    });
+
+    
+
+    // slides 21 and 22: slope charts
+    Deck.slope(document.getElementById('chart-gap1'), {
+      w: 740, h: 640, ymin: 25, ymax: 75, x0: 135, x1: 360, title: 'Share of studies modelling …', note: '23 studies (2006–15) → 53 studies (2016–26)',
+      series: [{ from: 56.5, to: 41.5, color: 'var(--navy)', label: 'heterogeneous fleet', dy: -6 },
+      { from: 47.8, to: 39.6, color: 'var(--red)', label: 'shifts', dy: 9 },
+      { from: 47.8, to: 35.8, color: 'var(--green)', label: 'load types', dy: 8 },
+      { from: 69.6, to: 30.2, color: 'var(--grey)', label: 'multi-objective', dashed: true }],
+      leftLabels: [{ v: 69.6, text: '70%', color: 'var(--grey)' }, { v: 56.5, text: '57%', color: 'var(--navy)' }, { v: 47.8, text: '48%', color: '#333' }]
+    });
+    Deck.slope(document.getElementById('chart-gap2'), {
+      w: 740, h: 640, ymin: 0, ymax: 105, x0: 135, x1: 360, title: 'Share of studies …',
+      series: [{ from: 95.7, to: 96.2, color: 'var(--navy)', label: 'deterministic' },
+      { from: 30.4, to: 20.8, color: 'var(--grey)', label: 'dynamic setting', dashed: true, dy: -9 },
+      { from: 15.0, to: 18.4, color: 'var(--green)', label: 'solver as main method', dy: 11 },
+      { from: 30.0, to: 6.2, color: 'var(--red)', label: 'custom exact method' }],
+      leftLabels: [{ v: 95.7, text: '96%', color: 'var(--navy)' }, { v: 30.2, text: '30%', color: '#333' }, { v: 15.0, text: '15%', color: 'var(--green)' }]
+    });
+
+    // slide 24 (Gap 3): what the 81 studies release (9 x 9)
+    Deck.waffle(document.getElementById('waffle3'), {
+      n: 81, cols: 9, size: 46, gap: 9, x: 5, y: 5, delay: .2, each: .014,
+      color: i => i < 3 ? 'var(--relboth)' : i < 4 ? 'var(--relcode)' : i < 16 ? 'var(--reldata)' : 'var(--empty)'
+    });
+
+    // slide 25 (Gap 4): real-world uptake per decade (8 per row)
+    (() => {
+      const g = document.getElementById('waffle4');
+      Deck.waffle(g, { n: 23, cols: 8, size: 36, gap: 8, x: 0, y: 0, delay: .2, each: .02, color: i => i < 3 ? 'var(--reldata)' : 'var(--empty)' });
+      Deck.waffle(g, { n: 53, cols: 8, size: 36, gap: 8, x: 0, y: 175, delay: .8, each: .012, color: i => i < 3 ? 'var(--reldata)' : 'var(--empty)' });
+      const lab = (y, period, a, b, pct, d) => {
+        const t = Deck.el('text', { x: 375, y, 'font-size': 29, class: 'fade', 'data-s': 0, style: `--d:${d}s` }, g);
+        t.innerHTML = `<tspan x="375">${period}</tspan><tspan x="375" dy="32" font-weight="700">${a} of ${b}</tspan><tspan> (${pct}%)</tspan>`;
+      };
+      lab(32, '2006–2015', 3, 23, 13, .9); lab(207, '2016–2026', 3, 53, 6, 1.6);
+    })();
+
+    // slide 15: related reviews
+    (() => {
+      const rv = document.getElementById('rv');
+      const hdr = ['NEMT<br>exclusive', 'Material<br>flow', 'Patient<br>centric', 'Pre/post-<br>hospital', 'Inter-<br>hospital', 'Intra-<br>hospital'];
+      const rows = [
+        ['This review', 'oooooo', 1.25],
+        ['Klein &amp; Thielen (2025)', 'yyypyy', .3],
+        ['Lahmer et al. (2021)', 'nnyyyy', .45],
+        ['Ho et al. (2018) <i>(DARP)</i>', 'pnyynn', .6],
+        ['Home-healthcare reviews (4)<sup>†</sup>', 'ynnpnn', .75]];
+      const sym = { y: '<span class="fa">&#xf00c;</span>', o: '<span class="fa">&#xf00c;</span>', n: '<span class="fa">&#xf00d;</span>', p: '∼' };
+      let h = '<div class="h"></div>' + hdr.map(t => `<div class="h">${t}</div>`).join('');
+      for (const [lab, cells, d] of rows) {
+        const our = cells[0] === 'o';
+        h += `<div class="lab ${our ? 'o' : ''}"><span>${lab}</span></div>`;
+        [...cells].forEach(c => h += `<div class="${c}">${sym[c]}</div>`);
+      }
+      rv.innerHTML = h;
+    })();
+
+    // slide 23: features of the real case in the literature
+    (() => {
+      const rows = [
+        ['Mix of hard and soft time windows', 8, 10, '&#xf00c;'],
+        ['Dynamic / real-time setting', 20, 25, '&#xf00c;'],
+        ['… that also model uncertainty', 3, 4, '<span style="color:#999">(&#xf00c;)</span><sup style="font-family:var(--font)">*</sup>', true],
+        ['More than one objective (weighted, lexicographic, Pareto)', 34, 42, '&#xf00c;'],
+        ['Multi-dimensional capacity (load types)', 34, 42, '&#xf00c;'],
+        ['Staff shifts', 35, 43, '&#xf00c;'],
+        ['Heterogeneous fleet', 38, 47, '&#xf00c;']];
+      document.getElementById('feat-rows').innerHTML = rows.map(([f, n, p, ck, sub], i) => {
+        const d = .25 + i * .15, last = i === rows.length - 1 ? 'last' : '';
+        return `<tr class="${sub ? 'subrow' : ''} ${last}">
+      <td class="left" data-s="0" style="--d:${d}s">${sub ? '&emsp;' : ''}${f}</td>
+      <td class="n fade" data-s="0" style="--d:${d}s"><span class="cnt" data-from="0" data-to="${n}" data-dur="700">${n}</span>&nbsp; (${p}%)</td>
+      <td class="m"><div class="mini barx" data-s="0" style="--d:${d + .1}s; width:${p * 2.5}px; ${sub ? 'background:#9aa6bb' : ''}"></div></td>
+      <td class="ck pop" data-s="0" style="--d:${d + .4}s">${ck}</td></tr>`;
+      }).join('');
+    })();
+
+    // slides 19 and 20: what the literature models, and how it is solved and tested
+const A = { w: 500, h: 380, delay: .2, barW: 30, labelFont: 25, valueFont: 22, tickFont: 21, bottom: 40 };
+Deck.bars(document.getElementById('chart-a2-set'), { ...A, labelW: 215, max: 65, ticks: [0, 20, 40, 60],
+  rows: [ { label: 'Pre-/post-hospital', v: 57 }, { label: 'Intra-hospital', v: 17 }, { label: 'Inter-hospital', v: 15 }, { label: 'Paratransit', v: 6 }, { label: 'Extra-hospital', v: 1 } ] });
+Deck.bars(document.getElementById('chart-a2-flow'), { ...A, w: 520, labelW: 250, max: 80, ticks: [0, 40, 80],
+  rows: [ { label: 'Patients only', v: 72 }, { label: 'Patients + equipment', v: 6 }, { label: 'Equipment only', v: 2 }, { label: 'Patients + staff', v: 1 } ] });
+Deck.bars(document.getElementById('chart-a2-prob'), { ...A, labelW: 190, max: 78, ticks: [0, 20, 40, 60],
+  rows: [ { label: 'Routing', v: 70 }, { label: 'Trip scheduling', v: 18 }, { label: 'Transfer', v: 9 }, { label: 'Duty planning', v: 6 }, { label: 'Coverage', v: 1 }, { label: 'Depot location', v: 1 } ] });
+Deck.bars(document.getElementById('chart-a3-meth'), { ...A, w: 760, h: 470, labelW: 300, max: 38, ticks: [0, 10, 20, 30], barW: 28,
+  rows: [ { label: 'Metaheuristic', v: 33 }, { label: 'Solver-based', v: 20 }, { label: 'Matheuristic', v: 14 }, { label: 'Simple heuristic', v: 13 }, { label: 'Exact', v: 11 },
+          { label: 'Software', v: 4 }, { label: 'Simulation', v: 4 }, { label: 'Constraint programming', v: 3 }, { label: 'Learning-based', v: 1 } ] });
+
+Deck.start();
+  </script>
+</body>
+
+</html>

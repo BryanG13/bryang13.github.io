@@ -289,6 +289,11 @@ defaults:
       layout: talk
       author_profile: true
       share: true
+  # Unlisted slide decks: shared by link only, kept out of the sitemap
+  - scope:
+      path: "slides"
+    values:
+      sitemap: false
 
 
 # Sass/SCSS
