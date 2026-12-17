@@ -236,7 +236,11 @@ const Deck = (() => {
 
   function hideHint() { const h = document.getElementById('hint'); if (h) h.style.opacity = 0; }
   function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 1800); }
-  function toggleFull() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  function toggleFull() {                                 // iPhone Safari has no fullscreen API: do nothing there
+    const d = document, el = d.documentElement;
+    if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else if (el.requestFullscreen || el.webkitRequestFullscreen) (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+  }
 
   function centreContent() {
     // Beamer centres a frame's body between the title and the footer. Measure what each slide draws,

@@ -62,6 +62,9 @@ u { text-decoration-thickness: 2px; text-underline-offset: 4px; }
          transform: translateX(50px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
 .slide.active  { opacity: 1; transform: none; pointer-events: auto; z-index: 2; }
 .slide.leaving { opacity: 0; transform: translateX(-50px); transition-duration: .3s; z-index: 1; }
+/* phones: only the shown and the leaving slide are painted, the others keep their layout but use no graphics memory */
+.slide:not(.active):not(.leaving) { visibility: hidden; }
+.slide:not(.active):not(.leaving) * { animation-play-state: paused !important; }
 .slide.leaving[style*='scale'] { transition: opacity .3s; }
 .slide.cut, .slide.cut * { transition: none !important; }
 #black { position: absolute; inset: 0; background: #000; z-index: 60; opacity: 0; pointer-events: none; transition: opacity .3s; }
@@ -197,7 +200,7 @@ body.measure [data-s], body.measure .slide { transform: none !important; transit
 .ov-card:hover { transform: scale(1.04); border-color: #fff; }
 .ov-card.here { border-color: var(--green); }
 .ov-frame { text-align: left; font: inherit; color: var(--ink); line-height: normal; position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform: scale(.18); transform-origin: 0 0; pointer-events: none; }
-.ov-frame .slide.thumb { opacity: 1 !important; transform: none !important; }
+.ov-frame .slide.thumb { opacity: 1 !important; transform: none !important; visibility: visible !important; }
 .ov-frame .thumb, .ov-frame .thumb * { transition: none !important; animation: none !important; }
 .ov-num { position: absolute; right: 6px; bottom: 5px; min-width: 26px; padding: 1px 7px; border-radius: 10px; background: rgba(13,20,32,.75);
           color: #fff; font: 13px -apple-system, Arial, sans-serif; }
