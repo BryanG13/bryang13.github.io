@@ -68,5 +68,10 @@ var addressPoints = [
     "40th Annual Conference of the Belgian Operational Research Society (ORBEL 40)<br />Faculty of Economics and Business, KU Leuven; Leuven, Belgium",
     50.8755,
     4.7009
+  ],
+  [
+    "DTU Management Seminar: Recent Research Results in Management Science<br />DTU Management, Technical University of Denmark; Kongens Lyngby, Denmark",
+    55.7858,
+    12.5216
   ]
 ];
